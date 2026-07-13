@@ -1,8 +1,8 @@
 {
   "name": "PPL Coach",
   "short_name": "PPL Coach",
-  "description": "Programme d'entraînement Push Pull Legs avec timer, historique et suivi des performances",
-  "start_url": "/Muscu/workout_app.html",
+  "description": "Programme d'entraînement Push Pull Legs",
+  "start_url": "/Muscu/",
   "scope": "/Muscu/",
   "display": "standalone",
   "background_color": "#08090c",
