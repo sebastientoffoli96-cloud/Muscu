@@ -1634,7 +1634,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
     <div class="hero-sub">Programmes HIIT &middot; Cardio &middot; Circuits &middot; Bodyweight &middot; Neila Rey &middot; Darebee</div>
     <div class="chips"><span class="chip chip-gold">Sans mat&eacute;riel</span><span class="chip chip-cardio">Intensit&eacute; variable</span><span class="chip chip-push">85 circuits</span></div>
   </div>
-  <div class="sec-hd"><div class="sec-icon" style="background:var(--gold-dim)">&#9889;</div><div class="sec-title" style="color:var(--text2)">Programmes disponibles</div><div class="sec-count">85 circuits</div></div>
+  <div class="sec-hd"><div class="sec-icon" style="background:var(--gold-dim)">&#9889;</div><div class="sec-title" style="color:var(--text2)">Programmes disponibles</div><div class="sec-count">85 circuits</div><button class="btn" style="background:linear-gradient(135deg,var(--push),var(--gold));color:#000;font-size:11px;padding:6px 12px;border:none;font-weight:700;margin-left:auto;border-radius:8px" onclick="openRandomCircuit()">🎲 Aléatoire</button></div>
 <div id="circuit-list">
 <div style="margin-bottom:14px;position:relative">
   <input id="circuit-search" type="text" placeholder="🔍 Rechercher un circuit..." oninput="filterCircuits()" style="width:100%;padding:10px 14px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-family:Inter,sans-serif;font-size:13px;outline:none">
@@ -4648,7 +4648,15 @@ function saveCircuit(name, rounds) {
 }
 
 
-// ─── CIRCUIT FILTER ────────────────────────────────────────────────────────────
+// ─── RANDOM CIRCUIT ────────────────────────────────────────────────────────────
+function openRandomCircuit() {
+  var ids = Object.keys(CIRCUIT_IMGS);
+  var id = ids[Math.floor(Math.random() * ids.length)];
+  var name = CIRCUIT_IMGS[id] ? CIRCUIT_IMGS[id].name : id;
+  showToast('🎲 ' + name);
+  openGenericCircuit(id);
+}
+
 var _circuitCat = 'all';
 function filterCircuits(cat) {
   if (cat) _circuitCat = cat;
