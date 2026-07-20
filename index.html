@@ -384,9 +384,9 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
 /* ─── EXERCISE INFO MODAL ─── */
 .ex-info-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--border2);background:var(--bg4);color:var(--text3);font-size:10px;cursor:pointer;margin-left:6px;flex-shrink:0;transition:all .15s;vertical-align:middle;line-height:1}
 .ex-info-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
-.ex-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:600;align-items:flex-end;justify-content:center;padding:0}
+.ex-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.80);backdrop-filter:blur(6px);z-index:600;align-items:center;justify-content:center;padding:20px}
 .ex-overlay.open{display:flex;animation:pgIn .2s ease}
-.ex-box{background:var(--bg2);border:1px solid var(--border2);border-radius:18px 18px 0 0;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;padding:0 0 24px}
+.ex-box{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:440px;max-height:82vh;overflow-y:auto;padding:0 0 20px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
 .ex-header{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 18px 12px;position:sticky;top:0;background:var(--bg2);border-bottom:1px solid var(--border);z-index:1}
 .ex-title{font-family:Syne,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.3px;color:var(--text);flex:1;line-height:1.2}
 .ex-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg4);color:var(--text3);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:10px;transition:all .15s}
@@ -409,18 +409,14 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
 
 
 /* ─── EXERCISE INFO MODAL ────────────────────────────────────────────────── */
-.ex-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9000;display:none;align-items:flex-end;justify-content:center;padding:0}
-.ex-overlay.open{display:flex;animation:fadeIn .15s}
-.ex-box{background:var(--bg2);border-radius:20px 20px 0 0;border:1px solid var(--border2);width:100%;max-width:540px;max-height:92vh;overflow-y:auto;padding:0 0 24px}
-.ex-box-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:1}
+.ex-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9000;display:none;align-items:center;justify-content:center;padding:16px}
+.ex-overlay.open{display:flex;animation:fadeIn .2s}
+.ex-box{background:var(--bg2);border-radius:16px;border:1px solid var(--border2);width:100%;max-width:440px;max-height:80vh;overflow-y:auto;padding:0 0 20px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.ex-box-head{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;border-bottom:1px solid var(--border);border-radius:16px 16px 0 0;background:var(--bg2)}
 .ex-box-name{font-family:Syne,sans-serif;font-weight:700;font-size:16px;flex:1;color:var(--text)}
 .ex-close-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ex-section{padding:12px 18px 0}
 .ex-sec-title{font-family:JetBrains Mono,monospace;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
-.ex-muscles-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
-.ex-muscle-tag{background:rgba(255,92,58,.12);color:var(--push);border:1px solid rgba(255,92,58,.2);border-radius:20px;font-size:10px;padding:3px 9px;font-family:JetBrains Mono,monospace}
-.ex-svg-wrap{display:flex;gap:0;justify-content:center;background:var(--bg3);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:8px}
-.ex-svg-wrap svg{flex:1;max-width:160px}
 .ex-img-wrap{margin-top:10px;border-radius:10px;overflow:hidden;background:var(--bg3);border:1px solid var(--border);min-height:80px;display:flex;align-items:center;justify-content:center}
 .ex-img-wrap img{width:100%;display:block;max-height:280px;object-fit:contain}
 .ex-loading{font-family:JetBrains Mono,monospace;font-size:10px;color:var(--text3);padding:20px}
@@ -428,8 +424,6 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
 .ex-info-btn:active{background:rgba(77,159,255,.3)}
 
 
-.m-region{fill:#23262f;stroke:#3a3d4a;stroke-width:1}
-.m-region.m-active{fill:rgba(255,92,58,.65);stroke:rgb(255,92,58);stroke-width:1.5}
 
 /* TOAST */
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:10px 20px;border-radius:99px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.5)}
@@ -711,7 +705,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
         <div class="sess-chips"><span class="chip chip-purple">4 SS</span><span class="chip chip-gold">~1h15</span></div>
         <div class="sess-arrow">→</div>
       </div>
-      <div class="sess-exos">Dév. incliné · Pull-Up · Rowing barre · Dév. Écarté · Élév. latérale penchée · Ext. Triceps · Curl incliné poulie · Curl Abdos</div>
+      <div class="sess-exos">Dév. incliné · Pull-Up · Barbell Row · Dév. Écarté · Élév. latérale penchée · Ext. Triceps · Incline Cable Curl · Curl Abdos</div>
     </div>
     <div class="sess-card" style="border-left:3px solid var(--cardio)" onclick="goSess('lower')">
       <div class="sess-top">
@@ -759,7 +753,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
         <div class="sess-chips"><span class="chip chip-push">4 SS</span><span class="chip chip-gold">~1h20</span></div>
         <div class="sess-arrow">→</div>
       </div>
-      <div class="sess-exos">DC haltères · Dips · Militaire · Élév. latérale · Magic triceps · Incliné · Écarté · Extension nuque</div>
+      <div class="sess-exos">DC haltères · Dips · Militaire · Élév. latérale · Magic Triceps · Incliné · Écarté · Extension nuque</div>
     </div>
     <div class="sess-card" style="border-left:3px solid var(--pull)" onclick="goSess('pull')">
       <div class="sess-top">
@@ -768,7 +762,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
         <div class="sess-chips"><span class="chip chip-pull">4 SS</span><span class="chip chip-gold">~1h20</span></div>
         <div class="sess-arrow">→</div>
       </div>
-      <div class="sess-exos">Pull-Up sup. · Oiseau · Curl marteau · Row TRX · Face pull · Pull-Up pro. · Rowing · Curl incliné · Shrug · Curl TRX</div>
+      <div class="sess-exos">Pull-Up sup. · Oiseau · Hammer Curl · Row TRX · Face pull · Pull-Up pro. · Rowing · Curl incliné · Shrug · Curl TRX</div>
     </div>
     <div class="sess-card" style="border-left:3px solid var(--legs)" onclick="goSess('legs')">
       <div class="sess-top">
@@ -777,7 +771,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
         <div class="sess-chips"><span class="chip chip-legs">4 SS</span><span class="chip chip-gold">~1h20</span></div>
         <div class="sess-arrow">→</div>
       </div>
-      <div class="sess-exos">SDT · Squat bulgare · Ab wheel · SDT jambes tendues · Montée banc · Flex. lat. · Fente arrière · Leg curl · Crunch swiss · Hip thrust · Mollets</div>
+      <div class="sess-exos">SDT · Squat bulgare · Ab wheel · Stiff-Leg Deadlift · Montée banc · Flex. lat. · Fente arrière · Leg curl · Crunch swiss · Hip thrust · Mollets</div>
     </div>
   </div>
 
@@ -1386,7 +1380,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
   <div class="wu-card">
     <div class="wu-row" id="etr-row-0" onclick="toggleEtr(0)">
       <div class="wck" id="etr-ck-0"><svg class="wck-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="wname">Rotation hanche côté — allongé</div>
+      <div class="wname">Hip Rotation côté — allongé</div>
       <div class="wdur" style="color:var(--pull)">30 sec / côté</div>
     </div>
     <div class="wu-row" id="etr-row-1" onclick="toggleEtr(1)">
@@ -2549,7 +2543,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
   <div class="wu-card">
     <div class="wu-row" id="etr-row-0" onclick="toggleEtr(0)">
       <div class="wck" id="etr-ck-0"><svg class="wck-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="wname">Rotation hanche côté — allongé</div>
+      <div class="wname">Hip Rotation côté — allongé</div>
       <div class="wdur" style="color:var(--pull)">30 sec / côté</div>
     </div>
     <div class="wu-row" id="etr-row-1" onclick="toggleEtr(1)">
@@ -3061,28 +3055,28 @@ var CHECKSVG = '<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path 
 var D = {
   push: {
     wu: [
-      {n:'🪢 Corde à sauter — échauffement', d:'1 min'},
-      {n:'Planche frontale', d:'1 min'},
-      {n:'Planche latérale droite + relevé de bassin', d:'30 sec'},
-      {n:'Planche latérale gauche + relevé de bassin', d:'30 sec'},
-      {n:'Planche dorsale', d:'30 sec'},
-      {n:'Crunch rotation', d:'30 sec'},
-      {n:'Fermeture complète buste + jambes tendues', d:'30 sec'}
+      {n:'🪢 Jump Rope — Warm-up', d:'1 min'},
+      {n:'Front Plank', d:'1 min'},
+      {n:'Right Side Plank + Hip Raise', d:'30 sec'},
+      {n:'Left Side Plank + Hip Raise', d:'30 sec'},
+      {n:'Back Plank', d:'30 sec'},
+      {n:'Rotational Crunch', d:'30 sec'},
+      {n:'Full Body Crunch — legs straight', d:'30 sec'}
     ],
     ss: [
       {id:'push-ss1', lb:'SS1', sets:3, rest:150, rl:"8–10 reps · 2'30 repos",
-       ex:[{n:'Développé couché haltères',m:'Pecto moyen/bas · Deltoïde ant. · Triceps'},
+       ex:[{n:'Dumbbell Bench Press',m:'Pecto moyen/bas · Deltoïde ant. · Triceps'},
            {n:'Dips',m:'Pecto bas · Triceps · Deltoïde ant.'}]},
       {id:'push-ss2', lb:'SS2', sets:3, rest:120, rl:'10–12 reps · 2 min repos',
-       ex:[{n:'Développé militaire haltères assis',m:'Deltoïde ant./méd. · Triceps'},
-           {n:'Élévation latérale buste penché côté',m:'Deltoïde médial'},
-           {n:'Magic triceps',m:'Triceps chef médian'}]},
+       ex:[{n:'Seated Dumbbell Press',m:'Deltoïde ant./méd. · Triceps'},
+           {n:'Incline Lateral Raise',m:'Deltoïde médial'},
+           {n:'Magic Triceps',m:'Triceps chef médian'}]},
       {id:'push-ss3', lb:'SS3', sets:3, rest:90, rl:'10–12 reps · 90 sec repos',
-       ex:[{n:'Développé incliné haltères',m:'Pecto haut · Deltoïde ant.'},
-           {n:'Élévation latérale debout',m:'Deltoïde médial'}]},
+       ex:[{n:'Incline Dumbbell Press',m:'Pecto haut · Deltoïde ant.'},
+           {n:'Standing Lateral Raise',m:'Deltoïde médial'}]},
       {id:'push-ss4', lb:'SS4', sets:3, rest:60, rl:'12–15 reps · 60 sec repos',
-       ex:[{n:'Écarté couché haltères',m:'Pecto isolation · Étirement maximal'},
-           {n:'Extension triceps nuque / TRX',m:'Triceps longue portion'}]}
+       ex:[{n:'Dumbbell Chest Fly',m:'Pecto isolation · Étirement maximal'},
+           {n:'Overhead Triceps Extension / TRX',m:'Triceps longue portion'}]}
     ],
     fin: [
       {n:'🪢 Corde à sauter — finition lipides', d:'1 min'},
@@ -3091,29 +3085,29 @@ var D = {
   },
   pull: {
     wu: [
-      {n:'🪢 Corde à sauter — échauffement', d:'1 min'},
-      {n:'Planche frontale', d:'1 min'},
-      {n:'Planche latérale droite + relevé de bassin', d:'30 sec'},
-      {n:'Planche latérale gauche + relevé de bassin', d:'30 sec'},
-      {n:'Planche dorsale', d:'30 sec'},
-      {n:'Crunch rotation', d:'30 sec'},
-      {n:'Fermeture complète buste + jambes tendues', d:'30 sec'}
+      {n:'🪢 Jump Rope — Warm-up', d:'1 min'},
+      {n:'Front Plank', d:'1 min'},
+      {n:'Right Side Plank + Hip Raise', d:'30 sec'},
+      {n:'Left Side Plank + Hip Raise', d:'30 sec'},
+      {n:'Back Plank', d:'30 sec'},
+      {n:'Rotational Crunch', d:'30 sec'},
+      {n:'Full Body Crunch — legs straight', d:'30 sec'}
     ],
     ss: [
       {id:'pull-ss1', lb:'SS1', sets:3, rest:150, rl:"6–8 reps · 2'30 repos",
        ex:[{n:'Pull-Up (Supination)',m:'Grand dorsal · Biceps · Rhomboïdes'},
-           {n:'Oiseau haltères',m:'Deltoïde post. · Rhomboïdes'},
-           {n:'Curl marteau',m:'Brachial · Brachioradial'}]},
+           {n:'Rear Delt Fly',m:'Deltoïde post. · Rhomboïdes'},
+           {n:'Hammer Curl',m:'Brachial · Brachioradial'}]},
       {id:'pull-ss2', lb:'SS2', sets:3, rest:90, rl:'12–15 reps · 90 sec repos',
-       ex:[{n:'Row TRX horizontal',m:'Rhomboïdes · Trapèzes moyens'},
-           {n:'Face pull TRX',m:'Trapèzes inf./moy. · Deltoïde post. · Rotateurs ext.'}]},
+       ex:[{n:'TRX Row',m:'Rhomboïdes · Trapèzes moyens'},
+           {n:'TRX Face Pull',m:'Trapèzes inf./moy. · Deltoïde post. · Rotateurs ext.'}]},
       {id:'pull-ss3', lb:'SS3', sets:3, rest:120, rl:'8–10 reps · 2 min repos',
        ex:[{n:'Pull-Up (Pronation Wide)',m:'Grand dorsal · Rhomboïdes'},
-           {n:'Rowing haltère unilatéral',m:'Épaisseur dos · Grand dorsal'},
-           {n:'Curl incliné haltères',m:'Biceps longue portion (étirement)'}]},
+           {n:'Single-Arm Row',m:'Épaisseur dos · Grand dorsal'},
+           {n:'Incline Dumbbell Curl',m:'Biceps longue portion (étirement)'}]},
       {id:'pull-ss4', lb:'SS4', sets:3, rest:60, rl:'12–15 reps · 60 sec repos',
-       ex:[{n:'Shrug haltères',m:'Trapèzes supérieurs'},
-           {n:'Curl TRX unilatéral penché',m:'Biceps courte portion · Contraction max.'}]}
+       ex:[{n:'Dumbbell Shrug',m:'Trapèzes supérieurs'},
+           {n:'Unilateral TRX Curl',m:'Biceps courte portion · Contraction max.'}]}
     ],
     fin: [
       {n:'🪢 Corde à sauter — finition lipides', d:'1 min'},
@@ -3122,7 +3116,7 @@ var D = {
   },
   legs: {
     wu: [
-      {n:'Rotation hanches', d:'30 sec'},
+      {n:'Hip Rotations', d:'30 sec'},
       {n:'Fente statique étirement — jambe droite', d:'30 sec'},
       {n:'Fente statique étirement — jambe gauche', d:'30 sec'},
       {n:'Rotation genoux', d:'30 sec'},
@@ -3132,47 +3126,47 @@ var D = {
     ],
     ss: [
       {id:'legs-ss1', lb:'SS1', sets:3, rest:150, rl:"6–8 reps · 2'30 repos",
-       ex:[{n:'Soulevé de terre sac 25 kg',m:'Ischio · Érecteurs · Fessiers'},
-           {n:'Squat bulgare haltères',m:'Quadriceps · Fessiers'},
+       ex:[{n:'Deadlift (25kg Bag)',m:'Ischio · Érecteurs · Fessiers'},
+           {n:'Bulgarian Split Squat',m:'Quadriceps · Fessiers'},
            {n:'Ab wheel',m:'Grand droit · Transverse'}]},
       {id:'legs-ss2', lb:'SS2', sets:3, rest:120, rl:'10–12 reps · 2 min repos',
-       ex:[{n:'SDT jambes tendues',m:'Ischio-jambiers (étirement maximal)'},
-           {n:'Montée de banc haltères',m:'Quadriceps · Fessiers (unilatéral)'},
-           {n:'Flexion latérale buste haltères',m:'Obliques'}]},
+       ex:[{n:'Stiff-Leg Deadlift',m:'Ischio-jambiers (étirement maximal)'},
+           {n:'Dumbbell Step-Up',m:'Quadriceps · Fessiers (unilatéral)'},
+           {n:'Dumbbell Side Bend',m:'Obliques'}]},
       {id:'legs-ss3', lb:'SS3', sets:3, rest:90, rl:'10–12 reps · 90 sec repos',
-       ex:[{n:'Fente arrière haltères + mollets debout',m:'Quadri · Fessiers · Ischio · Gastrocnémiens'},
-           {n:'Leg curl allongé',m:'Ischio-jambiers isolation'},
-           {n:'Crunch swiss ball',m:'Grand droit amplitude complète'}]},
+       ex:[{n:'Reverse Lunge + Calf Raise',m:'Quadri · Fessiers · Ischio · Gastrocnémiens'},
+           {n:'Lying Leg Curl',m:'Ischio-jambiers isolation'},
+           {n:'Swiss Ball Crunch',m:'Grand droit amplitude complète'}]},
       {id:'legs-ss4', lb:'SS4', sets:3, rest:60, rl:'12–15 reps · 60 sec repos',
-       ex:[{n:'Hip thrust sac 25 kg',m:'Fessiers · Ischio (contraction max.)'},
-           {n:'Mollets assis chaise lestée',m:'Soléaire'},
-           {n:'Enroulement bassin barre fixe',m:'Psoas · Bas grand droit'}]}
+       ex:[{n:'Hip Thrust (25kg Bag)',m:'Fessiers · Ischio (contraction max.)'},
+           {n:'Seated Calf Raise (Weighted)',m:'Soléaire'},
+           {n:'Hanging Hip Raise',m:'Psoas · Bas grand droit'}]}
     ],
     fin: []
   },
   upper: {
     wu: [
-      {n:'🪢 Corde à sauter — échauffement', d:'1 min'},
-      {n:'Planche frontale', d:'1 min'},
-      {n:'Planche latérale droite + relevé de bassin', d:'30 sec'},
-      {n:'Planche latérale gauche + relevé de bassin', d:'30 sec'},
-      {n:'Planche dorsale', d:'30 sec'},
-      {n:'Crunch rotation', d:'30 sec'},
-      {n:'Fermeture complète buste + jambes tendues', d:'30 sec'}
+      {n:'🪢 Jump Rope — Warm-up', d:'1 min'},
+      {n:'Front Plank', d:'1 min'},
+      {n:'Right Side Plank + Hip Raise', d:'30 sec'},
+      {n:'Left Side Plank + Hip Raise', d:'30 sec'},
+      {n:'Back Plank', d:'30 sec'},
+      {n:'Rotational Crunch', d:'30 sec'},
+      {n:'Full Body Crunch — legs straight', d:'30 sec'}
     ],
     ss: [
       {id:'upper-ss1', lb:'SS1', sets:3, rest:120, rl:"8–10 reps · 2 min repos",
-       ex:[{n:'Développé incliné haltères',m:'Pecto haut · Deltoïde ant. · Triceps — compound lourd en ouverture'},
+       ex:[{n:'Incline Dumbbell Press',m:'Pecto haut · Deltoïde ant. · Triceps — compound lourd en ouverture'},
            {n:'Pull-Up',m:'Grand dorsal · Biceps · Rhomboïdes — antagoniste parfait du développé'}]},
       {id:'upper-ss2', lb:'SS2', sets:3, rest:90, rl:"10–12 reps · 90 sec repos",
-       ex:[{n:'Rowing barre',m:'Épaisseur dos · Rhomboïdes · Trapèzes moy. — compound dos lourd'},
-           {n:'Développé Écarté haltères',m:'Pecto isolation · Étirement maximal — pecto récupère pendant le rowing'}]},
+       ex:[{n:'Barbell Row',m:'Épaisseur dos · Rhomboïdes · Trapèzes moy. — compound dos lourd'},
+           {n:'Dumbbell Fly Press',m:'Pecto isolation · Étirement maximal — pecto récupère pendant le rowing'}]},
       {id:'upper-ss3', lb:'SS3', sets:3, rest:75, rl:"12–15 reps · 75 sec repos",
-       ex:[{n:'Élévation latérale penchée côté',m:'Deltoïde médial — tension maximale en bas du mouvement'},
-           {n:'Extension Triceps nuque',m:'Triceps longue portion — étirement maximal · épaules récupèrent'}]},
+       ex:[{n:'Bent-Over Lateral Raise',m:'Deltoïde médial — tension maximale en bas du mouvement'},
+           {n:'Overhead Triceps Extension',m:'Triceps longue portion — étirement maximal · épaules récupèrent'}]},
       {id:'upper-ss4', lb:'SS4', sets:3, rest:60, rl:"12–15 reps · 60 sec repos",
-       ex:[{n:'Curl incliné poulie',m:'Biceps longue portion · Contraction maximale — étirement complet'},
-           {n:'Curl Abdos (crunch cable / ab wheel)',m:'Grand droit · Core — finition légère, bras récupèrent'}]}
+       ex:[{n:'Incline Cable Curl',m:'Biceps longue portion · Contraction maximale — étirement complet'},
+           {n:'Ab Curl (Cable / Ab Wheel)',m:'Grand droit · Core — finition légère, bras récupèrent'}]}
     ],
     fin: [
       {n:'🪢 Corde à sauter — finition lipides', d:'1 min'},
@@ -3181,7 +3175,7 @@ var D = {
   },
   lower: {
     wu: [
-      {n:'Rotation hanches', d:'30 sec'},
+      {n:'Hip Rotations', d:'30 sec'},
       {n:'Fente statique étirement — jambe droite', d:'30 sec'},
       {n:'Fente statique étirement — jambe gauche', d:'30 sec'},
       {n:'Rotation genoux', d:'30 sec'},
@@ -3191,17 +3185,17 @@ var D = {
     ],
     ss: [
       {id:'lower-ss1', lb:'SS1', sets:3, rest:150, rl:"8–10 reps · 2'30 repos",
-       ex:[{n:'Pendulum Squat / Gobelet Squat',m:'Quadriceps · Fessiers — compound lourd quad dominant en ouverture'},
+       ex:[{n:'Pendulum / Goblet Squat',m:'Quadriceps · Fessiers — compound lourd quad dominant en ouverture'},
            {n:'Romanian DeadLift (RDL)',m:'Ischio-jambiers · Fessiers · Érecteurs — antagoniste parfait du squat'}]},
       {id:'lower-ss2', lb:'SS2', sets:3, rest:120, rl:"12–15 reps · 2 min repos",
        ex:[{n:'Leg Extension / Sissy Squat',m:'Quadriceps isolation — tension maximale en contraction'},
            {n:'Standing Calf Raise',m:'Gastrocnémiens · Soléaire — mollets, quadri récupèrent'}]},
       {id:'lower-ss3', lb:'SS3', sets:3, rest:90, rl:"10–12 reps · 90 sec repos",
        ex:[{n:'Bulgarian Split Squat',m:'Quadriceps · Fessiers · Ischio — unilatéral, amplitude maximale'},
-           {n:'Curl Ischios allongé (Lying)',m:'Ischio-jambiers isolation · Étirement maximal — quadri soufflent pendant le curl'}]},
+           {n:'Lying Hamstring Curl (TRX)',m:'Ischio-jambiers isolation · Étirement maximal — quadri soufflent pendant le curl'}]},
       {id:'lower-ss4', lb:'SS4', sets:3, rest:60, rl:"12–15 reps · 60 sec repos",
-       ex:[{n:'HIP Adduction / Walking Lunge',m:'Fessiers · Adducteurs · Abducteurs · Quadri — finition multiarticulaire'},
-           {n:'Enroulement bassin barre fixe',m:'Psoas · Bas grand droit — core en finition légère'}]}
+       ex:[{n:'Hip Adduction / Walking Lunge',m:'Fessiers · Adducteurs · Abducteurs · Quadri — finition multiarticulaire'},
+           {n:'Hanging Hip Raise',m:'Psoas · Bas grand droit — core en finition légère'}]}
     ],
     fin: []
   },
@@ -3285,7 +3279,7 @@ var D = {
            {n:'Hanging Knee Raise (Pull-Up Bar)',m:'Hip Flexors · Lower Abs — legs recover during core work'}]},
       {id:'legs4-ss4', lb:'SS4', sets:3, rest:60, rl:"15–20 reps · 60 sec rest",
        ex:[{n:'Standing Calf Raise',m:'Gastrocnemius · Soleus — calves, high rep finisher'},
-           {n:'Relevé de buste (abdos)',m:'Erectors · Glutes · Lower Back — spinal strength finisher'}]}
+           {n:'Back Extension',m:'Erectors · Glutes · Lower Back — spinal strength finisher'}]}
     ],
     fin: []
   },
@@ -3432,7 +3426,7 @@ var D = {
       {id:'j4s-8',lb:'8',sets:3,rest:60,rl:'15–20 reps · 60 sec',ex:[{n:'Rotational Crunch',m:'Obliques · Transverse — rotational core strength'}]},
       {id:'j4s-9',lb:'9',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Hanging Knee Raise (Pull-Up Bar)',m:'Hip Flexors · Lower Abs — hanging core work'}]},
       {id:'j4s-10',lb:'10',sets:3,rest:60,rl:'15 reps / side · 60 sec',ex:[{n:'Lateral Abs Flexion (Dumbbell)',m:'Obliques — weighted lateral flexion'}]},
-      {id:'j4s-11',lb:'11',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Back Extension / Relevé de buste',m:'Erectors · Glutes · Lower Back — spinal extension'}]}
+      {id:'j4s-11',lb:'11',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Back Extension',m:'Erectors · Glutes · Lower Back — spinal extension'}]}
     ],fin:[]
   },
   j5split: { listMode:true,
@@ -3461,8 +3455,8 @@ var D = {
       {id:'fb1-3',lb:'3',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Leg Curl (Lying)',m:'Hamstrings isolation · Maximum stretch — posterior leg balance'}]},
       {id:'fb1-4',lb:'4',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Incline Lateral Raise',m:'Medial Deltoid — tension maximale en bas du mouvement'}]},
       {id:'fb1-5',lb:'5',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Pull-Over Press',m:'Lats · Pecs · Triceps — étirement et presse combinés'}]},
-      {id:'fb1-6',lb:'6',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Biceps Curl Incliné (Dumbbell)',m:'Biceps longue portion · Étirement maximal en position inclinée'}]},
-      {id:'fb1-7',lb:'7',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Ab Wheel (Roulette abdos)',m:'Grand droit · Transverse · Core — amplitude maximale'}]},
+      {id:'fb1-6',lb:'6',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Incline Biceps Curl',m:'Biceps longue portion · Étirement maximal en position inclinée'}]},
+      {id:'fb1-7',lb:'7',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Ab Wheel (Roller)',m:'Grand droit · Transverse · Core — amplitude maximale'}]},
       {id:'fb1-8',lb:'8',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Back Extension (Lombaires)',m:'Érecteurs du rachis · Fessiers · Lombaires — renforcement dos'}]}
     ],fin:[]
   },
@@ -3475,8 +3469,8 @@ var D = {
       {id:'fb2-4',lb:'4',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Arnold Press Complet (Dumbbell)',m:'Rotation complète · Ant./Med./Post. Deltoid · Triceps'}]},
       {id:'fb2-5',lb:'5',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Triceps Extension (Overhead / Cable)',m:'Triceps long head · Maximum stretch overhead'}]},
       {id:'fb2-6',lb:'6',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Shrug (Dumbbell)',m:'Upper Traps — shoulder elevation · trap mass'}]},
-      {id:'fb2-7',lb:'7',sets:3,rest:90,rl:'10–12 reps / jambe · 90 sec',ex:[{n:'Fente + Mollets debout',m:'Quadriceps · Fessiers · Gastrocnémiens — unilatéral + mollets enchaînés'}]},
-      {id:'fb2-8',lb:'8',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Enroulement bassin barre fixe (Abdos)',m:'Psoas · Bas grand droit · Hip Flexors — core finisher'}]}
+      {id:'fb2-7',lb:'7',sets:3,rest:90,rl:'10–12 reps / jambe · 90 sec',ex:[{n:'Lunge + Standing Calf Raise',m:'Quadriceps · Fessiers · Gastrocnémiens — unilatéral + mollets enchaînés'}]},
+      {id:'fb2-8',lb:'8',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Hanging Hip Raise (Abdos)',m:'Psoas · Bas grand droit · Hip Flexors — core finisher'}]}
     ],fin:[]
   },
   fb3: { listMode:true,
@@ -3488,8 +3482,8 @@ var D = {
       {id:'fb3-4',lb:'4',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Trap Pull / Face Pull (Cable)',m:'Upper Traps · Posterior Deltoid · Rhomboids — rear chain'}]},
       {id:'fb3-5',lb:'5',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Hammer Curl (Dumbbell)',m:'Brachialis · Brachioradialis — arm thickness finisher'}]},
       {id:'fb3-6',lb:'6',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Magic Triceps',m:'Triceps chef médian · Extension horizontale — isolation triceps'}]},
-      {id:'fb3-7',lb:'7',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Hip Thrust (Sac / Haltère)',m:'Fessiers · Ischio-jambiers — contraction maximale fessiers'}]},
-      {id:'fb3-8',lb:'8',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Développé Décliné (Haltère / TRX)',m:'Pectoraux inférieurs · Triceps · Core stability'}]}
+      {id:'fb3-7',lb:'7',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Hip Thrust (Bag / Dumbbell)',m:'Fessiers · Ischio-jambiers — contraction maximale fessiers'}]},
+      {id:'fb3-8',lb:'8',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Decline Press (Dumbbell / TRX)',m:'Pectoraux inférieurs · Triceps · Core stability'}]}
     ],fin:[]
   },
   fb4: { listMode:true,
@@ -3499,10 +3493,10 @@ var D = {
       {id:'fb4-2',lb:'2',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Dips',m:'Triceps · Lower Pecs · Anterior Deltoid — push compound'}]},
       {id:'fb4-3',lb:'3',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Leg Extension / Sissy Squat',m:'Quadriceps isolation — VMO · knee extension'}]},
       {id:'fb4-4',lb:'4',sets:3,rest:90,rl:'8–10 reps · 90 sec',ex:[{n:'Pull-Up Pronation',m:'Lats · Rhomboïdes · Biceps — pronation wide grip, dos largeur'}]},
-      {id:'fb4-5',lb:'5',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Élévation latérale inclinée',m:'Deltoïde médial — tension maximale en bas du mouvement'}]},
-      {id:'fb4-6',lb:'6',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Relevé de buste (Lombaires)',m:'Érecteurs du rachis · Fessiers · Renforcement lombaire'}]},
+      {id:'fb4-5',lb:'5',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Incline Lateral Raise',m:'Deltoïde médial — tension maximale en bas du mouvement'}]},
+      {id:'fb4-6',lb:'6',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Back Extension (Lumbar)',m:'Érecteurs du rachis · Fessiers · Renforcement lombaire'}]},
       {id:'fb4-7',lb:'7',sets:3,rest:120,rl:'10–12 reps · 2 min',ex:[{n:'Romanian Deadlift (RDL)',m:'Ischio-jambiers · Fessiers · Érecteurs — hip hinge étirement maximal'}]},
-      {id:'fb4-8',lb:'8',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Écarté 1 bras / Press 1 bras (TRX)',m:'Pectoraux isolation unilatéral · Ant. Deltoid · équilibre musculaire'}]}
+      {id:'fb4-8',lb:'8',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Single Arm Fly / Press (TRX)',m:'Pectoraux isolation unilatéral · Ant. Deltoid · équilibre musculaire'}]}
     ],fin:[]
   },
   fb5: { listMode:true,
@@ -3510,7 +3504,7 @@ var D = {
     ss:[
       {id:'fb5-1',lb:'1',sets:3,rest:120,rl:'8–10 reps · 2 min',ex:[{n:'Military Press (Dumbbell)',m:'Anterior/Medial Deltoid · Triceps — shoulder compound opener'}]},
       {id:'fb5-2',lb:'2',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Lateral Raise',m:'Medial Deltoid — shoulder width isolation'}]},
-      {id:'fb5-3',lb:'3',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Oiseau haltères (Rear Delt Fly)',m:'Deltoïde postérieur · Rhomboïdes — épaule arrière isolation'}]},
+      {id:'fb5-3',lb:'3',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Rear Delt Fly (Rear Delt Fly)',m:'Deltoïde postérieur · Rhomboïdes — épaule arrière isolation'}]},
       {id:'fb5-4',lb:'4',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Leg Curl (Lying)',m:'Hamstrings isolation — lower body, upper body recovers'}]},
       {id:'fb5-5',lb:'5',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Concentration Curl (Dumbbell)',m:'Biceps isolation · Maximum contraction at top'}]},
       {id:'fb5-6',lb:'6',sets:3,rest:60,rl:'15–20 reps · 60 sec',ex:[{n:'Swiss Ball Crunch',m:'Rectus Abdominis · Full range of motion'}]},
@@ -4904,45 +4898,159 @@ function showExInfo(key) {
   var ov = document.getElementById('ex-overlay');
   ov.classList.add('open');
   document.getElementById('ex-modal-name').textContent = d.name;
-  // Reset SVG
-  document.querySelectorAll('.m-region').forEach(function(el){el.classList.remove('m-active');});
-  // Build muscle tags and highlight SVG
-  var musclesStr = (d.muscles || '').toLowerCase();
-  var highlighted = {};
-  var tagSet = [];
-  MUSCLE_KW.forEach(function(kw) {
-    if (musclesStr.indexOf(kw[0]) >= 0) {
-      kw[1].forEach(function(id) {
-        if (!highlighted[id]) {
-          highlighted[id] = true;
-          var el = document.getElementById(id);
-          if (el) el.classList.add('m-active');
-        }
-      });
-    }
-  });
-  // Muscle tags from original string
-  var tagsHtml = '';
-  var parts = d.muscles.split(/[·—\-·•]/);
-  parts.forEach(function(p) {
-    var t = p.trim().split('—')[0].split('  ')[0].trim();
-    if (t && t.length > 1 && t.length < 40) {
-      tagsHtml += '<span class="ex-muscle-tag">' + t + '</span>';
-    }
-  });
-  document.getElementById('ex-muscle-tags').innerHTML = tagsHtml || '<span class="ex-muscle-tag">' + d.muscles + '</span>';
-  // Load image
   document.getElementById('ex-loading').style.display = 'block';
   document.getElementById('ex-api-img').style.display = 'none';
-  document.getElementById('ex-api-src').textContent = 'chargement...';
+  document.getElementById('ex-api-src').textContent = '';
   loadExImage(d.name, d.muscles);
 }
+
 
 function closeExInfo() {
   document.getElementById('ex-overlay').classList.remove('open');
 }
 
 // ─── EXERCISE GIF DATABASE (jsDelivr CDN - no API key) ────────────────────────
+var EX_NAME_MAP = {
+  'Bench Press (Dumbbell / Barbell)': {term:'bench press',muscle:'pectorals'},
+  'Bench Press (Dumbbell)': {term:'dumbbell bench press',muscle:'pectorals'},
+  'Dumbbell Bench Press': {term:'dumbbell bench press',muscle:'pectorals'},
+  'Dumbbell Fly Press': {term:'dumbbell fly',muscle:'pectorals'},
+  'Developed couché': {term:'dumbbell bench press',muscle:'pectorals'},
+  'Incline Dumbbell Press': {term:'incline bench press',muscle:'pectorals'},
+  'Incline Press (Dumbbell)': {term:'incline bench press',muscle:'pectorals'},
+  'Decline Press (Dumbbell / TRX)': {term:'decline bench press',muscle:'pectorals'},
+  'Decline Press (Dumbbell / TRX)': {term:'decline bench press',muscle:'pectorals'},
+  'Decline Press (TRX)': {term:'decline press',muscle:'pectorals'},
+  'Chest Fly (Dumbbell)': {term:'dumbbell fly',muscle:'pectorals'},
+  'Dumbbell Chest Fly': {term:'dumbbell fly',muscle:'pectorals'},
+  'Cable Chest Fly': {term:'cable chest fly',muscle:'pectorals'},
+  'Single Arm Fly / Press (TRX)': {term:'chest fly',muscle:'pectorals'},
+  'Pull-Over (Dumbbell)': {term:'pullover',muscle:'pectorals'},
+  'Pull-Over Press': {term:'pullover',muscle:'pectorals'},
+  'Push-Up': {term:'push up',muscle:'pectorals'},
+  'Seated Dumbbell Press': {term:'overhead press',muscle:'delts'},
+  'Military Press (Dumbbell)': {term:'overhead press',muscle:'delts'},
+  'Arnold Press Complet (Dumbbell)': {term:'arnold press',muscle:'delts'},
+  'Lateral Raise': {term:'lateral raise',muscle:'delts'},
+  'Standing Lateral Raise': {term:'lateral raise',muscle:'delts'},
+  'Incline Lateral Raise': {term:'lateral raise',muscle:'delts'},
+  'Incline Lateral Raise': {term:'lateral raise',muscle:'delts'},
+  'Bent-Over Lateral Raise': {term:'lateral raise',muscle:'delts'},
+  'Incline Lateral Raise': {term:'lateral raise',muscle:'delts'},
+  'Front Raise (Dumbbell / Plate)': {term:'front raise',muscle:'delts'},
+  'Butterfly (Rear Delt)': {term:'rear delt fly',muscle:'delts'},
+  'Butterfly / Rear Delt Row': {term:'rear delt fly',muscle:'delts'},
+  'Rear Delt Fly': {term:'rear delt fly',muscle:'delts'},
+  'Rear Delt Fly (Rear Delt Fly)': {term:'rear delt fly',muscle:'delts'},
+  'Rear Delt Fly / Reverse Row': {term:'rear delt fly',muscle:'delts'},
+  'TRX Face Pull': {term:'external rotation',muscle:'delts'},
+  'Trap Pull / Face Pull (Cable)': {term:'external rotation',muscle:'delts'},
+  'L-Fly (External Rotation)': {term:'external rotation',muscle:'delts'},
+  'TRX Row': {term:'bent over row',muscle:'upper-back'},
+  'Dips': {term:'dip',muscle:'triceps'},
+  'Magic Triceps': {term:'tricep extension',muscle:'triceps'},
+  'Magic Triceps': {term:'tricep extension',muscle:'triceps'},
+  'Overhead Triceps Extension (Dumbbell / TRX)': {term:'overhead tricep extension',muscle:'triceps'},
+  'Overhead Triceps Extension (Skull Crusher)': {term:'skull crusher',muscle:'triceps'},
+  'Overhead Triceps Extension': {term:'overhead tricep extension',muscle:'triceps'},
+  'Overhead Triceps Extension / TRX': {term:'overhead tricep extension',muscle:'triceps'},
+  'Triceps Extension (Overhead / Cable)': {term:'overhead tricep extension',muscle:'triceps'},
+  'Triceps Pushdown (Cable)': {term:'tricep pushdown',muscle:'triceps'},
+  'Triceps Kickback (Dumbbell)': {term:'kickback',muscle:'triceps'},
+  'Biceps Curl (Dumbbell / Barbell)': {term:'bicep curl',muscle:'biceps'},
+  'Incline Biceps Curl': {term:'incline bicep curl',muscle:'biceps'},
+  'Incline Dumbbell Curl': {term:'incline bicep curl',muscle:'biceps'},
+  'Incline Curl (Dumbbell)': {term:'incline bicep curl',muscle:'biceps'},
+  'Incline Cable Curl': {term:'incline bicep curl',muscle:'biceps'},
+  'Hammer Curl': {term:'hammer curl',muscle:'biceps'},
+  'Hammer Curl (Dumbbell)': {term:'hammer curl',muscle:'biceps'},
+  'Hammer Curl': {term:'hammer curl',muscle:'biceps'},
+  'Concentration Curl (Dumbbell)': {term:'concentration curl',muscle:'biceps'},
+  'Unilateral TRX Curl': {term:'bicep curl',muscle:'biceps'},
+  'Preacher Curl': {term:'preacher curl',muscle:'biceps'},
+  'Cable Curl / Preacher Curl': {term:'cable curl',muscle:'biceps'},
+  'High Cable Curl': {term:'cable curl',muscle:'biceps'},
+  'Cross-Body Cable Curl': {term:'cable curl',muscle:'biceps'},
+  'Pull-Up': {term:'pull up',muscle:'lats'},
+  'Pull-Up (Pronation)': {term:'pull up',muscle:'lats'},
+  'Pull-Up (Pronation Wide)': {term:'wide grip pull up',muscle:'lats'},
+  'Pull-Up (Supination)': {term:'chin up',muscle:'lats'},
+  'Pull-Up Pronation': {term:'pull up',muscle:'lats'},
+  'Barbell Row': {term:'barbell bent over row',muscle:'lats'},
+  'Single-Arm Row': {term:'dumbbell row',muscle:'lats'},
+  'Dumbbell / Barbell Row': {term:'dumbbell row',muscle:'lats'},
+  'Single-Arm Row (Dumbbell)': {term:'dumbbell row',muscle:'lats'},
+  'Bent-Over Row (Dumbbell)': {term:'bent over row',muscle:'lats'},
+  'Neutral Grip Cable Row': {term:'cable row',muscle:'lats'},
+  'Wide Elbow Cable Row': {term:'cable row',muscle:'upper-back'},
+  'Lying Hamstring Curl (TRX)': {term:'leg curl',muscle:'hamstrings'},
+  'Shrug (Dumbbell / Barbell)': {term:'shrug',muscle:'traps'},
+  'Shrug (Dumbbell)': {term:'dumbbell shrug',muscle:'traps'},
+  'Dumbbell Shrug': {term:'dumbbell shrug',muscle:'traps'},
+  'Back Extension (Lombaires)': {term:'back extension',muscle:'spine'},
+  'Back Extension (Lumbar Bench)': {term:'back extension',muscle:'spine'},
+  'Back Extension': {term:'back extension',muscle:'spine'},
+  'Back Extension (Lumbar)': {term:'hyperextension',muscle:'spine'},
+  'Back Extension': {term:'back extension',muscle:'spine'},
+  'Lumbar Roll (Back Extension Bench)': {term:'back extension',muscle:'spine'},
+  'Crunch': {term:'crunch',muscle:'abs'},
+  'Swiss Ball Crunch': {term:'stability ball crunch',muscle:'abs'},
+  'Swiss Ball Crunch': {term:'stability ball crunch',muscle:'abs'},
+  'Rotational Crunch': {term:'rotational crunch',muscle:'abs'},
+  'Ab Wheel (Roller)': {term:'ab wheel',muscle:'abs'},
+  'Ab Wheel Crunch': {term:'ab wheel',muscle:'abs'},
+  'Ab wheel': {term:'ab wheel',muscle:'abs'},
+  'Ab Curl (Cable / Ab Wheel)': {term:'ab wheel',muscle:'abs'},
+  'Full Abs (Ab Wheel / Hanging Raise)': {term:'ab wheel',muscle:'abs'},
+  'Hanging Knee Raise (Pull-Up Bar)': {term:'hanging knee raise',muscle:'abs'},
+  'Hanging Hip Raise': {term:'hanging leg raise',muscle:'abs'},
+  'Hanging Hip Raise (Abdos)': {term:'hanging leg raise',muscle:'abs'},
+  'Lying Leg Raise': {term:'leg raise',muscle:'abs'},
+  'Lying Knee Raise': {term:'leg raise',muscle:'abs'},
+  'Knee Raise on Bench / Hip Thrust': {term:'knee raise',muscle:'abs'},
+  'Lateral Abs Flexion (Dumbbell)': {term:'dumbbell side bend',muscle:'abs'},
+  'Dumbbell Side Bend': {term:'dumbbell side bend',muscle:'abs'},
+  'Goblet Squat': {term:'goblet squat',muscle:'quads'},
+  'Back Squat (Barbell)': {term:'squat',muscle:'quads'},
+  'Pendulum / Goblet Squat': {term:'goblet squat',muscle:'quads'},
+  'Pendulum Squat / Deadlift': {term:'deadlift',muscle:'hamstrings'},
+  'Bulgarian Split Squat': {term:'split squat',muscle:'quads'},
+  'Bulgarian Split Squat (Dumbbell)': {term:'split squat',muscle:'quads'},
+  'Bulgarian Split Squat': {term:'split squat',muscle:'quads'},
+  'Single Leg Squat': {term:'single leg squat',muscle:'quads'},
+  'Sissy Squat': {term:'leg extension',muscle:'quads'},
+  'Leg Extension / Sissy Squat': {term:'leg extension',muscle:'quads'},
+  'Leg Press (Machine / Goblet Squat)': {term:'leg press',muscle:'quads'},
+  'Lunge + Standing Calf Raise': {term:'lunge',muscle:'quads'},
+  'Reverse Lunge + Calf Raise': {term:'reverse lunge',muscle:'quads'},
+  'Reverse Lunge (Dumbbell)': {term:'reverse lunge',muscle:'quads'},
+  'Lateral Lunge': {term:'lateral lunge',muscle:'quads'},
+  'Step-Up (Dumbbell)': {term:'step up',muscle:'glutes'},
+  'Dumbbell Step-Up': {term:'step up',muscle:'glutes'},
+  'Hip Adduction / Walking Lunge': {term:'walking lunge',muscle:'quads'},
+  'Deadlift': {term:'deadlift',muscle:'hamstrings'},
+  'Conventional Deadlift': {term:'deadlift',muscle:'hamstrings'},
+  'Sumo Deadlift': {term:'sumo deadlift',muscle:'hamstrings'},
+  'Deadlift (25kg Bag)': {term:'deadlift',muscle:'hamstrings'},
+  'Stiff-Leg Deadlift': {term:'romanian deadlift',muscle:'glutes'},
+  'Romanian Deadlift (RDL)': {term:'romanian deadlift',muscle:'glutes'},
+  'Romanian DeadLift (RDL)': {term:'romanian deadlift',muscle:'glutes'},
+  'Leg Curl (Lying)': {term:'leg curl',muscle:'hamstrings'},
+  'Lying Leg Curl': {term:'leg curl',muscle:'hamstrings'},
+  'Lying Leg Curl': {term:'leg curl',muscle:'hamstrings'},
+  'Hip Thrust (Barbell / Dumbbell)': {term:'hip thrust',muscle:'glutes'},
+  'Hip Thrust (Bag / Dumbbell)': {term:'hip thrust',muscle:'glutes'},
+  'Hip Thrust (25kg Bag)': {term:'hip thrust',muscle:'glutes'},
+  'Hip Abduction (Machine / Band)': {term:'hip abduction',muscle:'abductors'},
+  'Standing Calf Raise': {term:'standing calf raise',muscle:'calves'},
+  'Seated Calf Raise': {term:'seated calf raise',muscle:'calves'},
+  'Seated Calf Raise (Weighted)': {term:'seated calf raise',muscle:'calves'},
+  'Wrist Curl': {term:'wrist curl',muscle:'forearms'},
+  'Wrist Curl (Dumbbell)': {term:'wrist curl',muscle:'forearms'},
+  'Wrist Extension': {term:'wrist extension',muscle:'forearms'},
+  'Reverse Wrist Curl': {term:'reverse wrist curl',muscle:'forearms'},
+};
+
 var EX_GIF_BASE = 'https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@main/api/en/muscles/';
 var EX_GIF_CACHE = {};   // {muscle: [exercises]}
 var EX_IMG_CACHE = {};   // {searchKey: gifUrl}
@@ -5010,25 +5118,41 @@ var EX_SEARCH_TERMS = {
   'sissy squat':'sissy squat','single leg squat':'single leg squat',
 };
 
-function getMuscleGroup(musclesStr) {
+function getExDbEntry(name) {
+  // Direct lookup in complete name map first
+  if (EX_NAME_MAP[name]) return EX_NAME_MAP[name];
+  // Try trimmed / parentheses removed
+  var clean = name.replace(/\s*\([^)]*\)/g,'').trim();
+  if (EX_NAME_MAP[clean]) return EX_NAME_MAP[clean];
+  // Try lowercase match
+  var lower = name.toLowerCase();
+  var keys = Object.keys(EX_NAME_MAP);
+  for (var i=0; i<keys.length; i++) {
+    if (keys[i].toLowerCase() === lower) return EX_NAME_MAP[keys[i]];
+  }
+  return null;
+}
+
+function getMuscleGroup(name, musclesStr) {
+  var entry = getExDbEntry(name);
+  if (entry) return entry.muscle;
   var m = (musclesStr||'').toLowerCase();
   for (var i=0; i<MUSCLE_TO_DB.length; i++) {
     if (m.indexOf(MUSCLE_TO_DB[i][0]) >= 0) return MUSCLE_TO_DB[i][1];
   }
-  return 'pectorals'; // default
+  return 'pectorals';
 }
 
 function getSearchTerm(name) {
+  var entry = getExDbEntry(name);
+  if (entry) return entry.term;
+  // Fallback: clean name
   var n = name.toLowerCase()
     .replace(/\([^)]+\)/g,'').replace(/[àáâ]/g,'a').replace(/[éèêë]/g,'e')
     .replace(/[îï]/g,'i').replace(/[ôö]/g,'o').replace(/[ùûü]/g,'u').replace(/ç/g,'c')
     .replace(/[\/·]/g,' ').trim();
-  var best=''; var bestLen=0;
-  Object.keys(EX_SEARCH_TERMS).forEach(function(k){
-    if (n.indexOf(k)>=0 && k.length>bestLen){best=EX_SEARCH_TERMS[k];bestLen=k.length;}
-  });
-  if (!best) { var words=n.split(/\s+/); best=words.slice(0,3).join(' '); }
-  return best;
+  var words = n.split(/\s+/).filter(Boolean);
+  return words.slice(0,3).join(' ');
 }
 
 function scoreMatch(exName, searchTerm) {
@@ -5050,7 +5174,7 @@ function loadExImage(name, muscles) {
   var cacheKey = searchTerm;
   if (EX_IMG_CACHE[cacheKey]) { showExImg(EX_IMG_CACHE[cacheKey]); return; }
 
-  var muscleGroup = getMuscleGroup(muscles||'');
+  var muscleGroup = getMuscleGroup(name, muscles||'');
   document.getElementById('ex-api-src').textContent = 'jsDelivr CDN';
 
   function searchInGroup(group, fallback) {
@@ -5169,131 +5293,11 @@ if ('serviceWorker' in navigator) {
       <div class="ex-box-name" id="ex-modal-name">—</div>
       <button class="ex-close-btn" onclick="closeExInfo()">✕</button>
     </div>
-    <div class="ex-section">
-      <div class="ex-sec-title">Muscles ciblés</div>
-      <div class="ex-muscles-row" id="ex-muscle-tags"></div>
-      <div class="ex-svg-wrap"><svg viewBox="0 0 140 290" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="bsf"><feGaussianBlur stdDeviation="1.5"/></filter>
-  </defs>
-  <text x="70" y="9" text-anchor="middle" fill="#555" font-size="7.5" font-family="JetBrains Mono,monospace" letter-spacing="1">AVANT</text>
-
-  <!-- Body silhouette background -->
-  <path d="M70,18 a16,16 0 1,1 0.01,0 Z" fill="#1e2128" stroke="#353a45" stroke-width="1.2"/>
-  <!-- neck -->
-  <path d="M62,33 L62,44 Q70,47 78,44 L78,33" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <!-- shoulders + torso + hips -->
-  <path d="M30,52 Q18,58 16,75 L16,130 Q18,150 38,155 L42,172 Q44,178 48,178 L48,240 Q50,248 56,248 L64,248 L64,178 L70,178 L76,178 L76,248 L84,248 Q90,248 92,240 L92,178 Q96,178 98,172 L102,155 Q122,150 124,130 L124,75 Q122,58 110,52 Q92,44 78,44 Q70,47 62,44 Q48,44 30,52 Z" fill="#1e2128" stroke="#353a45" stroke-width="1.2"/>
-  <!-- arms -->
-  <path d="M18,75 Q12,82 10,100 L10,140 Q10,148 16,148 L20,148 L20,100 L20,75 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <path d="M122,75 Q128,82 130,100 L130,140 Q130,148 124,148 L120,148 L120,100 L120,75 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <!-- lower legs -->
-  <path d="M48,248 L44,280 Q44,285 50,285 L58,285 Q64,285 64,280 L64,248 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <path d="M76,248 L76,280 Q76,285 82,285 L90,285 Q96,285 96,280 L92,248 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-
-  <!-- MUSCLE GROUPS -->
-  <!-- Traps (upper shoulder/neck area) -->
-  <path id="mf-trap-l" class="m-region" d="M62,44 Q48,44 30,52 Q24,56 22,64 Q32,60 46,58 Q56,53 64,50 Z"/>
-  <path id="mf-trap-r" class="m-region" d="M78,44 Q92,44 110,52 Q116,56 118,64 Q108,60 94,58 Q84,53 76,50 Z"/>
-
-  <!-- Anterior Deltoids -->
-  <path id="mf-delt-ant-l" class="m-region" d="M20,68 Q14,76 14,90 Q16,98 24,98 Q30,94 30,82 Q28,70 22,66 Z"/>
-  <path id="mf-delt-ant-r" class="m-region" d="M120,68 Q126,76 126,90 Q124,98 116,98 Q110,94 110,82 Q112,70 118,66 Z"/>
-
-  <!-- Medial Deltoids (included in ant for simplicity) -->
-  <ellipse id="mf-delt-med-l" class="m-region" cx="15" cy="85" rx="5" ry="8" opacity="0.7"/>
-  <ellipse id="mf-delt-med-r" class="m-region" cx="125" cy="85" rx="5" ry="8" opacity="0.7"/>
-
-  <!-- Pectorals -->
-  <path id="mf-pec-l" class="m-region" d="M38,65 Q28,72 28,90 Q30,108 54,114 Q66,114 68,102 Q66,84 60,70 Z"/>
-  <path id="mf-pec-r" class="m-region" d="M102,65 Q112,72 112,90 Q110,108 86,114 Q74,114 72,102 Q74,84 80,70 Z"/>
-
-  <!-- Biceps -->
-  <path id="mf-bicep-l" class="m-region" d="M12,98 Q8,108 9,124 Q11,132 18,132 Q23,130 23,118 Q22,104 16,97 Z"/>
-  <path id="mf-bicep-r" class="m-region" d="M128,98 Q132,108 131,124 Q129,132 122,132 Q117,130 117,118 Q118,104 124,97 Z"/>
-
-  <!-- Forearms -->
-  <path id="mf-forearm-l" class="m-region" d="M10,132 Q7,142 8,155 Q10,162 16,160 Q20,157 20,145 Q20,134 14,131 Z"/>
-  <path id="mf-forearm-r" class="m-region" d="M130,132 Q133,142 132,155 Q130,162 124,160 Q120,157 120,145 Q120,134 126,131 Z"/>
-
-  <!-- Abs (with grid lines) -->
-  <path id="mf-abs" class="m-region" d="M54,116 Q54,114 70,114 Q86,114 86,116 L86,158 Q86,162 70,162 Q54,162 54,158 Z"/>
-  <line x1="70" y1="114" x2="70" y2="162" stroke="rgba(0,0,0,0.3)" stroke-width="1.5"/>
-  <line x1="54" y1="130" x2="86" y2="130" stroke="rgba(0,0,0,0.3)" stroke-width="1.5"/>
-  <line x1="54" y1="146" x2="86" y2="146" stroke="rgba(0,0,0,0.3)" stroke-width="1.5"/>
-
-  <!-- Obliques -->
-  <path id="mf-oblique-l" class="m-region" d="M36,114 Q30,122 30,140 Q32,152 42,154 Q50,152 50,140 Q50,124 42,114 Z"/>
-  <path id="mf-oblique-r" class="m-region" d="M104,114 Q110,122 110,140 Q108,152 98,154 Q90,152 90,140 Q90,124 98,114 Z"/>
-
-  <!-- Hip flexors -->
-  <path id="mf-hip-l" class="m-region" d="M48,164 Q44,170 44,178 Q46,182 56,182 Q66,180 68,172 Q68,162 60,160 Z"/>
-  <path id="mf-hip-r" class="m-region" d="M92,164 Q96,170 96,178 Q94,182 84,182 Q74,180 72,172 Q72,162 80,160 Z"/>
-
-  <!-- Quads -->
-  <path id="mf-quad-l" class="m-region" d="M46,182 Q40,195 38,216 Q38,238 50,242 Q60,242 64,230 Q66,212 64,192 Q62,180 52,178 Z"/>
-  <path id="mf-quad-r" class="m-region" d="M94,182 Q100,195 102,216 Q102,238 90,242 Q80,242 76,230 Q74,212 76,192 Q78,180 88,178 Z"/>
-
-  <!-- Calves front -->
-  <path id="mf-calf-l" class="m-region" d="M46,248 Q42,258 43,272 Q46,280 54,280 Q60,278 62,268 Q62,254 58,248 Z"/>
-  <path id="mf-calf-r" class="m-region" d="M94,248 Q98,258 97,272 Q94,280 86,280 Q80,278 78,268 Q78,254 82,248 Z"/>
-</svg><svg viewBox="0 0 140 290" xmlns="http://www.w3.org/2000/svg">
-  <text x="70" y="9" text-anchor="middle" fill="#555" font-size="7.5" font-family="JetBrains Mono,monospace" letter-spacing="1">ARRIÈRE</text>
-
-  <!-- Body silhouette background -->
-  <path d="M70,18 a16,16 0 1,1 0.01,0 Z" fill="#1e2128" stroke="#353a45" stroke-width="1.2"/>
-  <path d="M62,33 L62,44 Q70,47 78,44 L78,33" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <path d="M30,52 Q18,58 16,75 L16,130 Q18,150 38,155 L42,172 Q44,178 48,178 L48,240 Q50,248 56,248 L64,248 L64,178 L70,178 L76,178 L76,248 L84,248 Q90,248 92,240 L92,178 Q96,178 98,172 L102,155 Q122,150 124,130 L124,75 Q122,58 110,52 Q92,44 78,44 Q70,47 62,44 Q48,44 30,52 Z" fill="#1e2128" stroke="#353a45" stroke-width="1.2"/>
-  <path d="M18,75 Q12,82 10,100 L10,140 Q10,148 16,148 L20,148 L20,100 L20,75 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <path d="M122,75 Q128,82 130,100 L130,140 Q130,148 124,148 L120,148 L120,100 L120,75 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <path d="M48,248 L44,280 Q44,285 50,285 L58,285 Q64,285 64,280 L64,248 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-  <path d="M76,248 L76,280 Q76,285 82,285 L90,285 Q96,285 96,280 L92,248 Z" fill="#1e2128" stroke="#353a45" stroke-width="1"/>
-
-  <!-- MUSCLE GROUPS -->
-  <!-- Upper traps -->
-  <path id="mb-trap-l" class="m-region" d="M62,44 Q48,44 30,52 Q24,56 22,64 Q40,68 58,70 Q66,65 68,52 Z"/>
-  <path id="mb-trap-r" class="m-region" d="M78,44 Q92,44 110,52 Q116,56 118,64 Q100,68 82,70 Q74,65 72,52 Z"/>
-
-  <!-- Posterior Deltoids -->
-  <path id="mb-delt-post-l" class="m-region" d="M20,68 Q14,76 14,90 Q16,98 24,98 Q30,94 30,82 Q28,70 22,66 Z"/>
-  <path id="mb-delt-post-r" class="m-region" d="M120,68 Q126,76 126,90 Q124,98 116,98 Q110,94 110,82 Q112,70 118,66 Z"/>
-
-  <!-- Rhomboids (between shoulder blades) -->
-  <path id="mb-rhomboid" class="m-region" d="M52,72 Q52,68 70,68 Q88,68 88,72 L86,98 Q84,104 70,104 Q56,104 54,98 Z"/>
-
-  <!-- Lats -->
-  <path id="mb-lat-l" class="m-region" d="M30,82 Q22,96 22,118 Q24,136 36,142 Q46,144 50,132 Q52,120 44,100 Q38,86 32,80 Z"/>
-  <path id="mb-lat-r" class="m-region" d="M110,82 Q118,96 118,118 Q116,136 104,142 Q94,144 90,132 Q88,120 96,100 Q102,86 108,80 Z"/>
-
-  <!-- Triceps -->
-  <path id="mb-tricep-l" class="m-region" d="M12,98 Q8,108 9,124 Q11,132 18,132 Q23,130 23,118 Q22,104 16,97 Z"/>
-  <path id="mb-tricep-r" class="m-region" d="M128,98 Q132,108 131,124 Q129,132 122,132 Q117,130 117,118 Q118,104 124,97 Z"/>
-
-  <!-- Erectors -->
-  <rect id="mb-erector-l" class="m-region" x="56" y="108" width="11" height="44" rx="5"/>
-  <rect id="mb-erector-r" class="m-region" x="73" y="108" width="11" height="44" rx="5"/>
-
-  <!-- Glutes -->
-  <path id="mb-glute-l" class="m-region" d="M38,158 Q32,166 32,180 Q34,192 50,194 Q62,192 66,180 Q68,166 58,158 Z"/>
-  <path id="mb-glute-r" class="m-region" d="M102,158 Q108,166 108,180 Q106,192 90,194 Q78,192 74,180 Q72,166 82,158 Z"/>
-
-  <!-- Hamstrings -->
-  <path id="mb-ham-l" class="m-region" d="M36,196 Q30,208 30,228 Q32,244 46,248 Q58,248 62,236 Q64,218 58,200 Q52,190 42,192 Z"/>
-  <path id="mb-ham-r" class="m-region" d="M104,196 Q110,208 110,228 Q108,244 94,248 Q82,248 78,236 Q76,218 82,200 Q88,190 98,192 Z"/>
-
-  <!-- Calves back -->
-  <path id="mb-calf-l" class="m-region" d="M46,252 Q40,262 42,274 Q45,282 54,282 Q62,280 62,268 Q62,254 56,250 Z"/>
-  <path id="mb-calf-r" class="m-region" d="M94,252 Q100,262 98,274 Q95,282 86,282 Q78,280 78,268 Q78,254 84,250 Z"/>
-</svg></div>
-    </div>
     <div class="ex-section" style="margin-top:12px">
-      <div class="ex-sec-title">Technique — <span id="ex-api-src" style="color:var(--text3)"></span></div>
+      <div class="ex-sec-title" id="ex-api-src" style="color:var(--text3);margin-bottom:8px"></div>
       <div class="ex-img-wrap" id="ex-img-wrap">
         <div class="ex-loading" id="ex-loading">Chargement...</div>
-        <img id="ex-api-img" style="display:none" alt="Exercise technique">
+        <img id="ex-api-img" style="display:none;width:100%;border-radius:8px" alt="Exercise">
       </div>
     </div>
-  </div>
-</div>
-</body>
-</html>
+  
