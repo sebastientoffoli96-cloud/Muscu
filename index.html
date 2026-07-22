@@ -4152,15 +4152,28 @@ function rCalendar() {
   var cardioHist = JSON.parse(localStorage.getItem('ppl-cardio') || '[]');
   var circCalHist = JSON.parse(localStorage.getItem('ppl-circuits') || '[]');
   var dayMap = {};
+  // Parse French date string → ISO YYYY-MM-DD
+  var FR_M = {janvier:0,février:1,mars:2,avril:3,mai:4,juin:5,
+              juillet:6,août:7,septembre:8,octobre:9,novembre:10,décembre:11};
+  function parseFR(str) {
+    if (!str) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    var parts = str.toLowerCase().split(/\s+/);
+    for (var i=0; i<parts.length; i++) {
+      if (FR_M[parts[i]] !== undefined) {
+        var m = FR_M[parts[i]];
+        var d2 = parseInt(parts[i-1]);
+        var y = parseInt(parts[i+1]);
+        if (d2 && y) return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d2).padStart(2,'0');
+      }
+    }
+    return null;
+  }
+  function getKey(h) { return h.dk || parseFR(h.date) || h.date; }
   function addToMap(h, type) {
-    var key = h.dk || h.date;
+    var key = getKey(h);
     if (!dayMap[key]) dayMap[key] = [];
     dayMap[key].push(type || h.s);
-    // Also index by old date string for backward compat
-    if (h.date && h.date !== key) {
-      if (!dayMap[h.date]) dayMap[h.date] = [];
-      dayMap[h.date].push(type || h.s);
-    }
   }
   hist.forEach(function(h) { addToMap(h); });
   cardioHist.forEach(function(h) { addToMap(h, 'cardio'); });
@@ -4229,7 +4242,10 @@ function rStats() {
   for (var i2 = 55; i2 >= 0; i2--) {
     var dd = new Date(today2); dd.setDate(today2.getDate() - i2);
     var ds = dateKey(dd);
-    var sessList = hist.filter(function(h){return (h.dk||h.date)===ds;});
+    var sessList = hist.filter(function(h){
+      var k=h.dk||(function(s){if(!s)return null;if(/^\d{4}/.test(s))return s;var FM={janvier:0,février:1,mars:2,avril:3,mai:4,juin:5,juillet:6,août:7,septembre:8,octobre:9,novembre:10,décembre:11};var p=s.toLowerCase().split(/\s+/);for(var j=0;j<p.length;j++){if(FM[p[j]]!==undefined){var d3=parseInt(p[j-1]),y3=parseInt(p[j+1]);if(d3&&y3)return y3+'-'+String(FM[p[j]]+1).padStart(2,'0')+'-'+String(d3).padStart(2,'0');}}return s;})(h.date);
+      return k===ds;
+    });
     var circDay = circHist2.filter(function(c){return (c.dk||c.date)===ds;});
     var types = [];
     sessList.forEach(function(h){if(types.indexOf(h.s)<0)types.push(h.s);});
@@ -5378,6 +5394,42 @@ function dateKey(d) {
 function displayDate() {
   return new Date().toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
+
+
+// ─── MIGRATE OLD SESSIONS: add dk field ────────────────────────────────────────
+(function migrateDK() {
+  var FM2 = {janvier:0,'février':1,mars:2,avril:3,mai:4,juin:5,
+              juillet:6,'août':7,septembre:8,octobre:9,novembre:10,'décembre':11};
+  function parseDK(str) {
+    if (!str) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    var parts = str.toLowerCase().split(/\s+/);
+    for (var i=0; i<parts.length; i++) {
+      if (FM2[parts[i]] !== undefined) {
+        var d4=parseInt(parts[i-1]), y4=parseInt(parts[i+1]);
+        if (d4 && y4) return y4+'-'+String(FM2[parts[i]]+1).padStart(2,'0')+'-'+String(d4).padStart(2,'0');
+      }
+    }
+    return null;
+  }
+  function migrateKey(storageKey) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      var changed = false;
+      arr.forEach(function(h) {
+        if (!h.dk && h.date) {
+          var dk2 = parseDK(h.date);
+          if (dk2) { h.dk = dk2; changed = true; }
+        }
+      });
+      if (changed) localStorage.setItem(storageKey, JSON.stringify(arr));
+    } catch(e) {}
+  }
+  migrateKey('ppl-h');
+  migrateKey('ppl-cardio');
+  migrateKey('ppl-circuits');
+  migrateKey('ppl-etr-hist');
+})();
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
 ['push','pull','legs','upper','lower','push4','pull4','legs4','fullbody4','upper5','lower5','fb1','fb2','fb3','fb4','fb5','j1split','j2split','j3split','j4split','j5split'].forEach(function(s){ initSess(s); rAll(s); });
