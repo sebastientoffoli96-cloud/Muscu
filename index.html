@@ -3984,7 +3984,7 @@ function saveSess(s) {
   });
   hist.unshift({
     s: s,
-    date: new Date().toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+    date: displayDate(), dk: dateKey(),
     dur: Math.floor(st.el/60),
     sets: dn,
     ss: D[s].ss.length,
@@ -4152,18 +4152,19 @@ function rCalendar() {
   var cardioHist = JSON.parse(localStorage.getItem('ppl-cardio') || '[]');
   var circCalHist = JSON.parse(localStorage.getItem('ppl-circuits') || '[]');
   var dayMap = {};
-  hist.forEach(function(h) {
-    if (!dayMap[h.date]) dayMap[h.date] = [];
-    dayMap[h.date].push(h.s);
-  });
-  cardioHist.forEach(function(h) {
-    if (!dayMap[h.date]) dayMap[h.date] = [];
-    dayMap[h.date].push('cardio');
-  });
-  circCalHist.forEach(function(h) {
-    if (!dayMap[h.date]) dayMap[h.date] = [];
-    dayMap[h.date].push('circuit');
-  });
+  function addToMap(h, type) {
+    var key = h.dk || h.date;
+    if (!dayMap[key]) dayMap[key] = [];
+    dayMap[key].push(type || h.s);
+    // Also index by old date string for backward compat
+    if (h.date && h.date !== key) {
+      if (!dayMap[h.date]) dayMap[h.date] = [];
+      dayMap[h.date].push(type || h.s);
+    }
+  }
+  hist.forEach(function(h) { addToMap(h); });
+  cardioHist.forEach(function(h) { addToMap(h, 'cardio'); });
+  circCalHist.forEach(function(h) { addToMap(h, 'circuit'); });
   var firstDay = new Date(calYear, calMonth, 1).getDay();
   var offset = (firstDay === 0) ? 6 : firstDay - 1;
   var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
@@ -4173,7 +4174,7 @@ function rCalendar() {
   for (var i = 0; i < offset; i++) html += '<div class="mday empty"></div>';
   for (var d = 1; d <= daysInMonth; d++) {
     var dt = new Date(calYear, calMonth, d);
-    var dateStr = dt.toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var dateStr = dateKey(dt);
     var sessions = dayMap[dateStr] || [];
     var uniqueTypes = sessions.filter(function(v,i,a){return a.indexOf(v)===i;});
     var cls = 'mday';
@@ -4227,9 +4228,9 @@ function rStats() {
   var calHtml = '';
   for (var i2 = 55; i2 >= 0; i2--) {
     var dd = new Date(today2); dd.setDate(today2.getDate() - i2);
-    var ds = dd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    var sessList = hist.filter(function(h){return h.date===ds;});
-    var circDay = circHist2.filter(function(c){return c.date===ds;});
+    var ds = dateKey(dd);
+    var sessList = hist.filter(function(h){return (h.dk||h.date)===ds;});
+    var circDay = circHist2.filter(function(c){return (c.dk||c.date)===ds;});
     var types = [];
     sessList.forEach(function(h){if(types.indexOf(h.s)<0)types.push(h.s);});
     if (circDay.length && types.indexOf('circuit')<0) types.push('circuit');
@@ -4494,7 +4495,7 @@ function saveCardio() {
   if (mins < 1) { showToast('⚠ Démarre la séance avant d\'enregistrer'); return; }
   var ch = JSON.parse(localStorage.getItem('ppl-cardio') || '[]');
   ch.unshift({
-    date: new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+    date: displayDate(), dk: dateKey(),
     dur: mins,
     kcal: Math.round(mins*4.5)
   });
@@ -4737,7 +4738,7 @@ function saveCircuit(name, rounds) {
   var ch = JSON.parse(localStorage.getItem('ppl-circuits') || '[]');
   ch.unshift({
     name: name, rounds: rounds, level: level,
-    date: new Date().toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+    date: displayDate(), dk: dateKey(),
     kcal: Math.round(rounds * 4)
   });
   localStorage.setItem('ppl-circuits', JSON.stringify(ch));
@@ -4824,7 +4825,7 @@ function saveEtirements() {
   if (done === 0) { showToast('Coche au moins 1 exercice avant d\'enregistrer'); return; }
   var hist = JSON.parse(localStorage.getItem('ppl-etr-hist') || '[]');
   hist.unshift({
-    date: new Date().toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+    date: displayDate(), dk: dateKey(),
     done: done,
     total: ETR_TOTAL,
     pct: Math.round(done / ETR_TOTAL * 100)
@@ -5364,6 +5365,18 @@ function startDrag(e, rowEl, sess) {
   document.addEventListener('mouseup', onDragEnd, {once:true});
   document.addEventListener('touchend', onDragEnd, {once:true});
   e.preventDefault();
+}
+
+
+// ─── DATE KEY (locale-independent, YYYY-MM-DD) ────────────────────────────────
+function dateKey(d) {
+  var dt = d || new Date();
+  return dt.getFullYear() + '-' +
+         String(dt.getMonth()+1).padStart(2,'0') + '-' +
+         String(dt.getDate()).padStart(2,'0');
+}
+function displayDate() {
+  return new Date().toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
