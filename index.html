@@ -425,6 +425,15 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
 
 
 
+
+/* ─── DRAG & DROP REORDER ──────────────────────────────────────────────────── */
+.drag-handle{display:flex;align-items:center;justify-content:center;width:32px;min-height:44px;cursor:grab;color:var(--border2);font-size:20px;flex-shrink:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.drag-handle:active,.drag-handle.grabbing{cursor:grabbing;color:var(--text3)}
+.list-ex-row.is-dragging{opacity:0.35;border:2px dashed var(--border2)!important;background:var(--bg3)!important}
+.list-ex-row.drag-above{border-top:2.5px solid var(--pull)!important;margin-top:-1px}
+.list-ex-row.drag-below{border-bottom:2.5px solid var(--pull)!important}
+.reorder-btn{font-size:10px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border2);color:var(--text3);border-radius:6px;cursor:pointer;font-family:JetBrains Mono,monospace}
+
 /* TOAST */
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:10px 20px;border-radius:99px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -3554,7 +3563,28 @@ function initSess(s) {
 }
 
 // ─── RENDER ──────────────────────────────────────────────────────────────────
-function rAll(s) { rWu(s); rSS(s); rFin(s); }
+function rAll(s) {
+  rWu(s);
+  rSS(s);
+  rFin(s);
+  if (REORDERABLE[s] && getExOrder(s)) {
+    var el = document.getElementById('reset-order-'+s);
+    if (!el) {
+      var sshd = document.querySelector('#page-'+s+' .sec-hd:nth-of-type(2)');
+      if (sshd) {
+        var btn = document.createElement('button');
+        btn.id = 'reset-order-'+s;
+        btn.className = 'reorder-btn';
+        btn.textContent = '↺ Ordre original';
+        btn.onclick = function(){ resetExOrder(s); };
+        sshd.appendChild(btn);
+      }
+    }
+  } else {
+    var old = document.getElementById('reset-order-'+s);
+    if (old) old.remove();
+  }
+}
 
 function rWu(s) {
   var el = document.getElementById('wu-' + s);
@@ -3654,7 +3684,8 @@ function rList(s) {
   for (var i = 0; i < hist.length; i++) { if (hist[i].s === s) { last = hist[i]; break; } }
   var td = 0, ta = 0;
   var html = '<div class="list-session">';
-  D[s].ss.forEach(function(ss, idx) {
+  var orderedSS = REORDERABLE[s] ? applyExOrder(s, D[s].ss) : D[s].ss;
+  orderedSS.forEach(function(ss, idx) {
     var sd = ST[s].ser[ss.id];
     // ── MULTI-EXERCISE: render as inline superset block ──
     if (ss.ex.length > 1) {
@@ -3722,9 +3753,8 @@ function rList(s) {
       btns+='<button class="s-btn'+(d?' done':isCur?' cur':'')+'" onclick="tser(\''+s+'\',\''+ss.id+'\',0,'+si2+','+ss.rest+')">'+(si2+1)+'</button>';
     }
     var rm=Math.floor(ss.rest/60),rs=ss.rest%60;
-    html+='<div class="list-ex-row'+(dn2===ss.sets?' list-done':'')+'">';
-    html+='<div class="list-ex-num">'+(idx+1)+'</div>';
-    var exKeyL=s+'_'+ss.id+'_0'; EX_DATA[exKeyL]={name:ex.n,muscles:ex.m};
+    html+='<div class="list-ex-row'+(dn2===ss.sets?' list-done':'')+'" data-ssid="'+ss.id+'">';
+    if(REORDERABLE[s]){html+='<div class="drag-handle" onmousedown="startDrag(event,this.parentElement,\''+s+'\')" ontouchstart="startDrag(event,this.parentElement,\''+s+'\')">⠷</div>';}else{html+='<div class="list-ex-num">'+(idx+1)+'</div>';}var exKeyL=s+'_'+ss.id+'_0'; EX_DATA[exKeyL]={name:ex.n,muscles:ex.m};
     html+='<div class="ex-body"><div class="ex-name">'+ex.n+mkInfoBtn(exKeyL)+'</div><div class="ex-muscle">'+ex.m+'</div>';
     html+='<div class="ex-inputs">';
     html+='<div class="inp-grp"><div class="inp-lbl">Charge'+prevWLbl+'</div><div class="w-wrap"><input class="w-in" type="number" step="0.5" min="0" placeholder="—" value="'+curW+'" oninput="sw(\''+s+'\',\''+ss.id+'\',0,this.value)"/><span class="w-unit">kg</span></div></div>';
@@ -3967,6 +3997,22 @@ function saveSess(s) {
   setTimeout(function(){ if (document.getElementById('page-history').classList.contains('active')) { rHist(); rCalendar(); } }, 600);
 }
 
+
+var slb = {
+  push:'PUSH',pull:'PULL',legs:'LEGS',upper:'UP',lower:'LO',
+  push4:'PUSH',pull4:'PULL',legs4:'LEGS',fullbody4:'FB',
+  upper5:'UP5',lower5:'LO5',
+  fb1:'FB1',fb2:'FB2',fb3:'FB3',fb4:'FB4',fb5:'FB5',
+  j1split:'J1',j2split:'J2',j3split:'J3',j4split:'J4',j5split:'J5'
+};
+var hColor = {
+  push:'var(--push)',pull:'var(--pull)',legs:'var(--legs)',
+  upper:'var(--purple)',lower:'var(--cardio)',
+  push4:'var(--push)',pull4:'var(--pull)',legs4:'var(--legs)',fullbody4:'var(--gold)',
+  upper5:'var(--purple)',lower5:'var(--cardio)',
+  fb1:'var(--legs)',fb2:'var(--push)',fb3:'var(--pull)',fb4:'var(--gold)',fb5:'var(--purple)',
+  j1split:'var(--pull)',j2split:'var(--push)',j3split:'var(--legs)',j4split:'var(--purple)',j5split:'var(--gold)'
+};
 function rHist() {
   var hist = JSON.parse(localStorage.getItem('ppl-h') || '[]');
   var el = document.getElementById('history-content');
@@ -3998,7 +4044,7 @@ function rHist() {
         det += '</div>';
       });
     }
-    html += '<div class="h-card">';
+    html += '<div class="h-card" style="border-left:3px solid '+(hColor[h.s]||'var(--border2)')+'">'; 
     html += '<div class="h-head"><div class="h-badge ' + h.s + '">' + lb[h.s] + '</div>';
     html += '<div class="h-info"><div class="h-sess ' + h.s + '">' + lb[h.s] + '</div><div class="h-date">' + h.date + '</div></div></div>';
     html += '<div class="h-stats">';
@@ -5244,6 +5290,80 @@ function showExImg(url) {
 
 function mkInfoBtn(key) {
   return '<button class="ex-info-btn" onclick="event.stopPropagation();showExInfo(\'' + key + '\')">i</button>';
+}
+
+
+// ─── EXERCISE REORDER (drag & drop) ──────────────────────────────────────────
+var REORDERABLE = {'fb1':1,'fb2':1,'fb3':1,'fb4':1,'fb5':1};
+var _dr = {on:false, el:null, sess:'', oy:0};
+
+function getExOrder(s) {
+  try { var o=localStorage.getItem('ppl-order-'+s); return o?JSON.parse(o):null; } catch(e){return null;}
+}
+function saveExOrder(s,order) { localStorage.setItem('ppl-order-'+s,JSON.stringify(order)); }
+function resetExOrder(s) { localStorage.removeItem('ppl-order-'+s); rList(s); showToast('Ordre original restauré'); }
+
+function applyExOrder(s, ssList) {
+  var saved = getExOrder(s);
+  if (!saved) return ssList;
+  var map = {};
+  ssList.forEach(function(ss){ map[ss.id]=ss; });
+  var ordered = saved.map(function(id){ return map[id]; }).filter(Boolean);
+  ssList.forEach(function(ss){ if(saved.indexOf(ss.id)<0) ordered.push(ss); });
+  return ordered;
+}
+
+function onDragMove(e) {
+  if (!_dr.on || !_dr.el) return;
+  var y = e.touches ? e.touches[0].clientY : e.clientY;
+  var parent = _dr.el.parentNode;
+  var rows = parent.querySelectorAll('.list-ex-row');
+  rows.forEach(function(r){ r.classList.remove('drag-above','drag-below'); });
+  var target = null;
+  var insertBefore = true;
+  rows.forEach(function(r) {
+    if (r === _dr.el) return;
+    var rect = r.getBoundingClientRect();
+    if (y >= rect.top && y <= rect.bottom) {
+      target = r;
+      insertBefore = y < rect.top + rect.height / 2;
+    }
+  });
+  if (target) {
+    if (insertBefore) target.classList.add('drag-above');
+    else target.classList.add('drag-below');
+    if (insertBefore) parent.insertBefore(_dr.el, target);
+    else parent.insertBefore(_dr.el, target.nextSibling);
+  }
+  e.preventDefault();
+}
+
+function onDragEnd(e) {
+  if (!_dr.on || !_dr.el) return;
+  _dr.on = false;
+  _dr.el.classList.remove('is-dragging');
+  var parent = _dr.el.parentNode;
+  if (parent) {
+    parent.querySelectorAll('.list-ex-row').forEach(function(r){r.classList.remove('drag-above','drag-below');});
+    var order = [];
+    parent.querySelectorAll('.list-ex-row[data-ssid]').forEach(function(r){ order.push(r.dataset.ssid); });
+    if (order.length) { saveExOrder(_dr.sess, order); rList(_dr.sess); }
+  }
+  document.removeEventListener('mousemove', onDragMove);
+  document.removeEventListener('touchmove', onDragMove);
+  document.removeEventListener('mouseup', onDragEnd);
+  document.removeEventListener('touchend', onDragEnd);
+  _dr.el = null;
+}
+
+function startDrag(e, rowEl, sess) {
+  _dr.on = true; _dr.el = rowEl; _dr.sess = sess;
+  rowEl.classList.add('is-dragging');
+  document.addEventListener('mousemove', onDragMove);
+  document.addEventListener('touchmove', onDragMove, {passive:false});
+  document.addEventListener('mouseup', onDragEnd, {once:true});
+  document.addEventListener('touchend', onDragEnd, {once:true});
+  e.preventDefault();
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
