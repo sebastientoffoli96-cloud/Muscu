@@ -234,7 +234,11 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
 .mday.has-legs{background:var(--legs-dim);color:var(--legs);border:1px solid rgba(54,232,135,.2)}
 .mday.has-cardio{background:var(--cardio-dim);color:var(--cardio);border:1px solid rgba(54,217,200,.2)}
 .mday.has-circuit{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(245,200,66,.2)}
-.mday.has-multi{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(181,125,255,.2)}
+.mday.has-fullbody{background:rgba(181,125,255,.18);color:var(--purple);border:1px solid rgba(181,125,255,.3)}
+.mday.has-upper{background:rgba(181,125,255,.15);color:var(--purple);border:1px solid rgba(181,125,255,.25)}
+.mday.has-lower{background:rgba(54,217,200,.15);color:var(--cardio);border:1px solid rgba(54,217,200,.25)}
+.mday.has-split{background:rgba(245,200,66,.15);color:var(--gold);border:1px solid rgba(245,200,66,.25)}
+.mday.has-multi{background:var(--push-dim);color:var(--push);border:1px solid rgba(255,92,58,.2)}
 .month-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
 .leg-item{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)}
 .leg-dot{width:9px;height:9px;border-radius:3px}
@@ -299,7 +303,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
 .vol-bl{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;width:100%;text-align:center}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:8px}
 .cal-day{aspect-ratio:1;border-radius:4px;background:var(--bg4)}
-.cal-day.hp{background:rgba(255,92,58,.35)}.cal-day.hpu{background:rgba(77,159,255,.35)}.cal-day.hl{background:rgba(54,232,135,.35)}.cal-day.hm{background:rgba(181,125,255,.35)}.cal-day.hc{background:rgba(245,200,66,.35)}
+.cal-day.hp{background:rgba(255,92,58,.35)}.cal-day.hpu{background:rgba(77,159,255,.35)}.cal-day.hl{background:rgba(54,232,135,.35)}.cal-day.hm{background:rgba(181,125,255,.35)}.cal-day.hc{background:rgba(54,217,200,.35)}.cal-day.hfb{background:rgba(181,125,255,.35)}.cal-day.hg{background:rgba(245,200,66,.35)}
 .cal-labels{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .cal-lbl{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)}
 .cal-dot{width:8px;height:8px;border-radius:2px}
@@ -1194,8 +1198,8 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
   <div class="hero" style="background:linear-gradient(135deg,rgba(54,232,135,.09) 0%,var(--bg2) 55%);border:1px solid var(--border)">
     <div class="hero-eyebrow">Full Body — Séance 1</div>
     <div class="hero-title" style="color:var(--legs)">LEG FOCUS</div>
-    <div class="hero-sub">Squat · Incline Press · Leg Curl · Pull-Up · Biceps Curl · Core</div>
-    <div class="chips"><span class="chip chip-legs">6 exercices</span><span class="chip chip-gold">3 séries</span></div>
+    <div class="hero-sub">Bulgarian Split Squat · Incline Press · Leg Curl · Incline Lateral Raise · Pull-Over Press · Incline Biceps Curl · Ab Wheel · Back Extension</div>
+    <div class="chips"><span class="chip chip-legs">8 exercices</span><span class="chip chip-gold">3 séries</span></div>
   </div>
   <div class="timer-card"><div><div class="timer-time" id="td-fb1">00:00</div><div class="timer-lbl" id="tl-fb1">Chrono séance</div></div><div class="rest-panel" id="rp-fb1" style="display:none"><div class="rest-count" id="rc-fb1">00:00</div><div class="timer-lbl" style="color:var(--gold)">Repos restant</div></div><div class="timer-mid"><div class="prog-track"><div class="prog-fill" id="pf-fb1" style="width:0%"></div></div><div class="prog-pct" id="pp-fb1">0%</div></div><div class="timer-btns"><button class="btn btn-white" id="sb-fb1" onclick="startSess('fb1')">▶ Start</button><button class="btn btn-ghost" onclick="resetSess('fb1')">↺</button></div></div>
   <div class="sec-hd"><div class="sec-icon" style="background:var(--gold-dim)">🔥</div><div class="sec-title">Warm-up</div></div><div class="wu-card" id="wu-fb1"></div>
@@ -1210,8 +1214,8 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
   <div class="hero" style="background:linear-gradient(135deg,rgba(255,92,58,.09) 0%,var(--bg2) 55%);border:1px solid var(--border)">
     <div class="hero-eyebrow">Full Body — Séance 2</div>
     <div class="hero-title" style="color:var(--push)">CHEST FOCUS</div>
-    <div class="hero-sub">Bench Press · Cable Fly · RDL · Row · Arnold Press · Triceps · Shrug</div>
-    <div class="chips"><span class="chip chip-push">7 exercices</span><span class="chip chip-gold">3 séries</span></div>
+    <div class="hero-sub">Bench Press · Cable Fly · RDL · Arnold Press Complet · Triceps Extension · Shrug · Lunge + Calf Raise · Hanging Hip Raise</div>
+    <div class="chips"><span class="chip chip-push">8 exercices</span><span class="chip chip-gold">3 séries</span></div>
   </div>
   <div class="timer-card"><div><div class="timer-time" id="td-fb2">00:00</div><div class="timer-lbl" id="tl-fb2">Chrono séance</div></div><div class="rest-panel" id="rp-fb2" style="display:none"><div class="rest-count" id="rc-fb2">00:00</div><div class="timer-lbl" style="color:var(--gold)">Repos restant</div></div><div class="timer-mid"><div class="prog-track"><div class="prog-fill" id="pf-fb2" style="width:0%"></div></div><div class="prog-pct" id="pp-fb2">0%</div></div><div class="timer-btns"><button class="btn btn-white" id="sb-fb2" onclick="startSess('fb2')">▶ Start</button><button class="btn btn-ghost" onclick="resetSess('fb2')">↺</button></div></div>
   <div class="sec-hd"><div class="sec-icon" style="background:var(--gold-dim)">🔥</div><div class="sec-title">Warm-up</div></div><div class="wu-card" id="wu-fb2"></div>
@@ -1226,8 +1230,8 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
   <div class="hero" style="background:linear-gradient(135deg,rgba(77,159,255,.09) 0%,var(--bg2) 55%);border:1px solid var(--border)">
     <div class="hero-eyebrow">Full Body — Séance 3</div>
     <div class="hero-title" style="color:var(--pull)">BACK FOCUS</div>
-    <div class="hero-sub">Pull-Up · Single-Arm Row · Leg Press · Calf · Trap Pull · Hammer Curl</div>
-    <div class="chips"><span class="chip chip-pull">6 exercices</span><span class="chip chip-gold">3 séries</span></div>
+    <div class="hero-sub">Pull-Up · Single-Arm Row · Leg Press · Trap Pull · Hammer Curl · Magic Triceps · Hip Thrust · Decline Press</div>
+    <div class="chips"><span class="chip chip-pull">8 exercices</span><span class="chip chip-gold">3 séries</span></div>
   </div>
   <div class="timer-card"><div><div class="timer-time" id="td-fb3">00:00</div><div class="timer-lbl" id="tl-fb3">Chrono séance</div></div><div class="rest-panel" id="rp-fb3" style="display:none"><div class="rest-count" id="rc-fb3">00:00</div><div class="timer-lbl" style="color:var(--gold)">Repos restant</div></div><div class="timer-mid"><div class="prog-track"><div class="prog-fill" id="pf-fb3" style="width:0%"></div></div><div class="prog-pct" id="pp-fb3">0%</div></div><div class="timer-btns"><button class="btn btn-white" id="sb-fb3" onclick="startSess('fb3')">▶ Start</button><button class="btn btn-ghost" onclick="resetSess('fb3')">↺</button></div></div>
   <div class="sec-hd"><div class="sec-icon" style="background:var(--gold-dim)">🔥</div><div class="sec-title">Warm-up</div></div><div class="wu-card" id="wu-fb3"></div>
@@ -1242,8 +1246,8 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
   <div class="hero" style="background:linear-gradient(135deg,rgba(245,200,66,.09) 0%,var(--bg2) 55%);border:1px solid var(--border)">
     <div class="hero-eyebrow">Full Body — Séance 4</div>
     <div class="hero-title" style="color:var(--gold)">LEG FOCUS+</div>
-    <div class="hero-sub">Deadlift · Dips · Leg Extension · Pulldown · Superset finisher</div>
-    <div class="chips"><span class="chip chip-gold">4 exos + 1 SS</span><span class="chip chip-gold">3 séries</span></div>
+    <div class="hero-sub">Deadlift · Dips · Leg Extension · Pull-Up Pronation · Incline Lateral Raise · Back Extension · RDL · Single Arm Fly/Press (TRX)</div>
+    <div class="chips"><span class="chip chip-gold">8 exercices</span><span class="chip chip-gold">3 séries</span></div>
   </div>
   <div class="timer-card"><div><div class="timer-time" id="td-fb4">00:00</div><div class="timer-lbl" id="tl-fb4">Chrono séance</div></div><div class="rest-panel" id="rp-fb4" style="display:none"><div class="rest-count" id="rc-fb4">00:00</div><div class="timer-lbl" style="color:var(--gold)">Repos restant</div></div><div class="timer-mid"><div class="prog-track"><div class="prog-fill" id="pf-fb4" style="width:0%"></div></div><div class="prog-pct" id="pp-fb4">0%</div></div><div class="timer-btns"><button class="btn btn-white" id="sb-fb4" onclick="startSess('fb4')">▶ Start</button><button class="btn btn-ghost" onclick="resetSess('fb4')">↺</button></div></div>
   <div class="sec-hd"><div class="sec-icon" style="background:var(--gold-dim)">🔥</div><div class="sec-title">Warm-up</div></div><div class="wu-card" id="wu-fb4"></div>
@@ -1603,6 +1607,8 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
       <div class="leg-item"><div class="leg-dot" style="background:var(--legs-dim);border:1px solid rgba(54,232,135,.3)"></div>Legs</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--cardio-dim);border:1px solid rgba(54,217,200,.3)"></div>Cardio</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--gold-dim);border:1px solid rgba(245,200,66,.3)"></div>Circuit</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(181,125,255,.18);border:1px solid rgba(181,125,255,.3)"></div>Full Body</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(54,217,200,.15);border:1px solid rgba(54,217,200,.25)"></div>Lower</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--purple-dim);border:1px solid rgba(181,125,255,.3)"></div>Multiple</div>
     </div>
   </div>
@@ -2766,6 +2772,8 @@ nav{position:sticky;top:0;z-index:200;background:rgba(8,9,12,0.92);backdrop-filt
       <div class="leg-item"><div class="leg-dot" style="background:var(--legs-dim);border:1px solid rgba(54,232,135,.3)"></div>Legs</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--cardio-dim);border:1px solid rgba(54,217,200,.3)"></div>Cardio</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--gold-dim);border:1px solid rgba(245,200,66,.3)"></div>Circuit</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(181,125,255,.18);border:1px solid rgba(181,125,255,.3)"></div>Full Body</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(54,217,200,.15);border:1px solid rgba(54,217,200,.25)"></div>Lower</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--purple-dim);border:1px solid rgba(181,125,255,.3)"></div>Multiple</div>
     </div>
   </div>
@@ -3449,7 +3457,7 @@ var D = {
       {id:'j5s-6',lb:'6',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Triceps Pushdown (Cable)',m:'Triceps isolation · Constant cable tension'}]},
       {id:'j5s-7',lb:'7',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Biceps Curl (Dumbbell / Barbell)',m:'Biceps · Standard supination curl'}]},
       {id:'j5s-8',lb:'8',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Preacher Curl',m:'Biceps · Peak contraction · Short head emphasis'}]},
-      {id:'j5s-9',lb:'9',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Concentration Curl (Dumbbell)',m:'Biceps isolation · Maximum contraction at top'}]},
+      {id:'j5s-9',lb:'9',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Concentration Curl 1 Bras',m:'Biceps isolation unilatéral · Peak contraction maximale'}]},
       {id:'j5s-10',lb:'10',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Incline Curl (Dumbbell)',m:'Biceps long head · Maximum stretch at bottom'}]},
       {id:'j5s-11',lb:'11',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Hammer Curl (Dumbbell)',m:'Brachialis · Brachioradialis — arm thickness'}]},
       {id:'j5s-12',lb:'12',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Cross-Body Cable Curl',m:'Biceps · Brachialis — cable cross-body peak contraction'}]},
@@ -3464,7 +3472,7 @@ var D = {
       {id:'fb1-3',lb:'3',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Leg Curl (Lying)',m:'Hamstrings isolation · Maximum stretch — posterior leg balance'}]},
       {id:'fb1-4',lb:'4',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Incline Lateral Raise',m:'Medial Deltoid — tension maximale en bas du mouvement'}]},
       {id:'fb1-5',lb:'5',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Pull-Over Press',m:'Lats · Pecs · Triceps — étirement et presse combinés'}]},
-      {id:'fb1-6',lb:'6',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Incline Biceps Curl',m:'Biceps longue portion · Étirement maximal en position inclinée'}]},
+      {id:'fb1-6',lb:'6',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Pull-Up Pronation',m:'Lats · Rhomboïdes · Biceps — pronation wide grip, dos largeur'}]},
       {id:'fb1-7',lb:'7',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Ab Wheel (Roller)',m:'Grand droit · Transverse · Core — amplitude maximale'}]},
       {id:'fb1-8',lb:'8',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Back Extension (Lombaires)',m:'Érecteurs du rachis · Fessiers · Lombaires — renforcement dos'}]}
     ],fin:[]
@@ -3478,7 +3486,7 @@ var D = {
       {id:'fb2-4',lb:'4',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Arnold Press Complet (Dumbbell)',m:'Rotation complète · Ant./Med./Post. Deltoid · Triceps'}]},
       {id:'fb2-5',lb:'5',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Triceps Extension (Overhead / Cable)',m:'Triceps long head · Maximum stretch overhead'}]},
       {id:'fb2-6',lb:'6',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Shrug (Dumbbell)',m:'Upper Traps — shoulder elevation · trap mass'}]},
-      {id:'fb2-7',lb:'7',sets:3,rest:90,rl:'10–12 reps / jambe · 90 sec',ex:[{n:'Lunge + Standing Calf Raise',m:'Quadriceps · Fessiers · Gastrocnémiens — unilatéral + mollets enchaînés'}]},
+      {id:'fb2-7',lb:'7',sets:3,rest:90,rl:'10–12 reps / jambe · 90 sec',ex:[{n:'Lunge Abduction + Calf Raise (TRX)',m:'Fessiers · Abducteurs · Quadriceps · Gastrocnémiens — lunge avec abduction TRX'}]},
       {id:'fb2-8',lb:'8',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Hanging Hip Raise (Abdos)',m:'Psoas · Bas grand droit · Hip Flexors — core finisher'}]}
     ],fin:[]
   },
@@ -3501,10 +3509,10 @@ var D = {
       {id:'fb4-1',lb:'1',sets:3,rest:150,rl:"8–10 reps · 2'30",ex:[{n:'Deadlift',m:'Full posterior chain · Hamstrings · Glutes · Erectors · Traps'}]},
       {id:'fb4-2',lb:'2',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Dips',m:'Triceps · Lower Pecs · Anterior Deltoid — push compound'}]},
       {id:'fb4-3',lb:'3',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Leg Extension / Sissy Squat',m:'Quadriceps isolation — VMO · knee extension'}]},
-      {id:'fb4-4',lb:'4',sets:3,rest:90,rl:'8–10 reps · 90 sec',ex:[{n:'Pull-Up Pronation',m:'Lats · Rhomboïdes · Biceps — pronation wide grip, dos largeur'}]},
-      {id:'fb4-5',lb:'5',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Incline Lateral Raise',m:'Deltoïde médial — tension maximale en bas du mouvement'}]},
-      {id:'fb4-6',lb:'6',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'Back Extension (Lumbar)',m:'Érecteurs du rachis · Fessiers · Renforcement lombaire'}]},
-      {id:'fb4-7',lb:'7',sets:3,rest:120,rl:'10–12 reps · 2 min',ex:[{n:'Romanian Deadlift (RDL)',m:'Ischio-jambiers · Fessiers · Érecteurs — hip hinge étirement maximal'}]},
+      {id:'fb4-4',lb:'4',sets:3,rest:90,rl:'8–10 reps · 90 sec',ex:[{n:'Incline Biceps Curl',m:'Biceps longue portion · Étirement maximal en position inclinée'}]},
+      {id:'fb4-5',lb:'5',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Atomic Pic TRX',m:'Deltoïdes · Core · Stabilisateurs — push-up to pike atomic movement'}]},
+      {id:'fb4-6',lb:'6',sets:3,rest:60,rl:'15 reps · 60 sec',ex:[{n:'TRX Insist Torso Rotation',m:'Obliques · Transverse · Rotation du tronc — stabilisation TRX'}]},
+      {id:'fb4-7',lb:'7',sets:3,rest:120,rl:'10–12 reps · 2 min',ex:[{n:'Overhead Back Extension (TRX)',m:'Érecteurs · Lombaires · Fessiers — extension dos bras tendus au-dessus TRX'}]},
       {id:'fb4-8',lb:'8',sets:3,rest:75,rl:'10–12 reps · 75 sec',ex:[{n:'Single Arm Fly / Press (TRX)',m:'Pectoraux isolation unilatéral · Ant. Deltoid · équilibre musculaire'}]}
     ],fin:[]
   },
@@ -3514,11 +3522,11 @@ var D = {
       {id:'fb5-1',lb:'1',sets:3,rest:120,rl:'8–10 reps · 2 min',ex:[{n:'Military Press (Dumbbell)',m:'Anterior/Medial Deltoid · Triceps — shoulder compound opener'}]},
       {id:'fb5-2',lb:'2',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Lateral Raise',m:'Medial Deltoid — shoulder width isolation'}]},
       {id:'fb5-3',lb:'3',sets:3,rest:75,rl:'12–15 reps · 75 sec',ex:[{n:'Rear Delt Fly (Rear Delt Fly)',m:'Deltoïde postérieur · Rhomboïdes — épaule arrière isolation'}]},
-      {id:'fb5-4',lb:'4',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'Leg Curl (Lying)',m:'Hamstrings isolation — lower body, upper body recovers'}]},
-      {id:'fb5-5',lb:'5',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Concentration Curl (Dumbbell)',m:'Biceps isolation · Maximum contraction at top'}]},
+      {id:'fb5-4',lb:'4',sets:3,rest:90,rl:'10–12 reps · 90 sec',ex:[{n:'TRX Hamstring Runner',m:'Ischio-jambiers · Fessiers · Core — curl dynamique suspendu TRX'}]},
+      {id:'fb5-5',lb:'5',sets:3,rest:60,rl:'12–15 reps · 60 sec',ex:[{n:'Concentration Curl 1 Bras',m:'Biceps isolation unilatéral · Peak contraction maximale'}]},
       {id:'fb5-6',lb:'6',sets:3,rest:60,rl:'15–20 reps · 60 sec',ex:[{n:'Swiss Ball Crunch',m:'Rectus Abdominis · Full range of motion'}]},
       {id:'fb5-7',lb:'7',sets:3,rest:60,rl:'15–20 reps · 60 sec',ex:[{n:'Seated Calf Raise',m:'Soleus — calves finisher'}]},
-      {id:'fb5-8',lb:'8',sets:3,rest:60,rl:'15–20 reps · 60 sec',ex:[{n:'Push-Up',m:'Pecs · Triceps · Anterior Deltoid · Core — bodyweight finisher'}]}
+      {id:'fb5-8',lb:'8',sets:3,rest:60,rl:'15–20 reps · 60 sec',ex:[{n:'Burpees',m:'Full Body · Cardio · Pecs · Quadriceps · Fessiers — finisher explosif'}]}
     ],fin:[]
   }
 };
@@ -4198,6 +4206,17 @@ function rCalendar() {
     else if (uniqueTypes.indexOf('legs') >= 0) cls += ' has-legs';
     else if (uniqueTypes.indexOf('cardio') >= 0) cls += ' has-cardio';
     else if (uniqueTypes.indexOf('circuit') >= 0) cls += ' has-circuit';
+    else {
+      // Check for fullbody, upper, lower, split, push variants
+      var t = uniqueTypes[0] || '';
+      if (t==='fullbody4'||t.indexOf('fb')===0) cls += ' has-fullbody';
+      else if (t==='upper'||t==='upper5') cls += ' has-upper';
+      else if (t==='lower'||t==='lower5') cls += ' has-lower';
+      else if (t.indexOf('split')>=0) cls += ' has-split';
+      else if (t==='push4') cls += ' has-push';
+      else if (t==='pull4') cls += ' has-pull';
+      else if (t==='legs4') cls += ' has-legs';
+    }
     html += '<div class="' + cls + '" title="' + dateStr + '">' + d + '</div>';
   }
   gridEl.innerHTML = html;
@@ -4256,6 +4275,16 @@ function rStats() {
     else if (types.indexOf('pull')>=0) cls2 += ' hpu';
     else if (types.indexOf('legs')>=0) cls2 += ' hl';
     else if (types.indexOf('circuit')>=0) cls2 += ' hc';
+    else {
+      var ht = types[0]||'';
+      if(ht==='fullbody4'||ht.indexOf('fb')===0) cls2+=' hfb';
+      else if(ht==='upper'||ht==='upper5') cls2+=' hm';
+      else if(ht==='lower'||ht==='lower5') cls2+=' hc';
+      else if(ht.indexOf('split')>=0) cls2+=' hg';
+      else if(ht==='push4') cls2+=' hp';
+      else if(ht==='pull4') cls2+=' hpu';
+      else if(ht==='legs4') cls2+=' hl';
+    }
     calHtml += '<div class="' + cls2 + '" title="' + ds + '"></div>';
   }
   // Build output
@@ -4310,6 +4339,7 @@ function rStats() {
   html += '<div class="cal-lbl"><div class="cal-dot" style="background:rgba(77,159,255,.35)"></div>Pull</div>';
   html += '<div class="cal-lbl"><div class="cal-dot" style="background:rgba(54,232,135,.35)"></div>Legs</div>';
   html += '<div class="cal-lbl"><div class="cal-dot" style="background:rgba(245,200,66,.35)"></div>Circuit</div>';
+    html += '<div class="cal-lbl"><div class="cal-dot" style="background:rgba(181,125,255,.35)"></div>Full Body</div>';
   html += '<div class="cal-lbl"><div class="cal-dot" style="background:rgba(181,125,255,.35)"></div>Multiple</div>';
   html += '</div></div>';
   // PRs
